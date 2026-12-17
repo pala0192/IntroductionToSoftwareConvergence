@@ -270,6 +270,14 @@ def _load_fast_rankings():
     return _fast_cache['data']
 
 
+@app.after_request
+def _cors_public(resp):
+    """안내 페이지(별도 도메인)가 순위를 읽을 수 있도록 공개 읽기 전용 API 에만 CORS 허용"""
+    if request.path == '/api/fast-targets':
+        resp.headers['Access-Control-Allow-Origin'] = '*'
+    return resp
+
+
 @app.route('/api/fast-targets')
 def fast_targets():
     """

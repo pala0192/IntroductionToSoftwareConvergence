@@ -9,3 +9,7 @@ reports/
 __pycache__/
 models/fast/oof_*.parquet
 models/fast/cv_report_fast.json
+guide/
+.env
+.claude/
+.vscode/
