@@ -168,59 +168,124 @@ body.tech-mode .easy-only{display:none!important}
 .read dt{font-weight:700}
 .read dd{color:var(--ink-2)}
 
-/* 기능 트리 */
+/* 기능 트리 (회로 기판) */
 .tree-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:32px}
 .tree-search{position:relative;flex:1;max-width:340px}
 .tree-search input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 40px;outline:none}
 .tree-search input:focus{border-color:var(--accent)}
 .tree-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink-3)}
 .tree-count{font-size:13px;color:var(--ink-3)}
-.tree-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px;align-items:start}
-.tree{padding:18px 14px 18px 10px}
-.tree ul{list-style:none}
-.tree ul ul{margin-left:21px;border-left:1.5px dashed var(--line);padding-left:4px}
-.tree li{position:relative}
-.tree ul ul>li::before{content:"";position:absolute;left:-5px;top:21px;width:14px;border-top:1.5px dashed var(--line)}
-.node{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:none;padding:8px 10px 8px 12px;border-radius:10px;transition:background .15s}
-.node:hover{background:var(--sunk)}
-.node[aria-current=true]{background:var(--accent-soft)}
-.node .tw{width:18px;height:18px;flex-shrink:0;color:var(--ink-3);transition:transform .2s}
-.node[aria-expanded=true] .tw{transform:rotate(90deg)}
-.node .dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex-shrink:0;margin:0 5px}
-.node .lbl{font-size:15px;font-weight:600}
-.node .tag{font-size:11.5px;font-weight:700;color:var(--ink-3);background:var(--sunk);border-radius:6px;padding:1px 7px;margin-left:auto;white-space:nowrap}
-.lv0>.node .lbl{font-size:17px;font-weight:800}
-.lv0>.node .em{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--c-soft);flex-shrink:0}
-.lv0{margin-top:4px}
-.lv1>.node .lbl{font-weight:700}
-.kids{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s ease}
-.kids.closed{grid-template-rows:0fr}
-.kids>ul{overflow:hidden}
-.node mark{background:color-mix(in srgb,var(--watch) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
-.tree li.dim>.node{opacity:.35}
-.detail{position:sticky;top:84px;padding:22px 24px}
-.detail .path{font-size:12px;color:var(--ink-3);font-weight:600}
-.detail h3{font-size:20px;font-weight:850;letter-spacing:-.02em;margin-top:6px}
-.detail p{font-size:15px;color:var(--ink-2);margin-top:8px}
-.detail .spec{margin-top:14px;font-size:13px;background:var(--sunk);border-radius:10px;padding:12px 14px;color:var(--ink-2)}
+.board{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;border:1px solid #1d3157;
+  background:radial-gradient(90% 70% at 50% 105%,#173263 0%,#0c1c3a 55%,#081328 100%)}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(#2a4677 1px,transparent 1.2px);background-size:22px 22px}
+.board-scroll{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#2a4677 transparent}
+.board svg{display:block;margin:0 auto}
+.board-hint{position:absolute;left:16px;bottom:12px;font-size:12px;color:#8ea6d4;pointer-events:none;display:flex;gap:14px;flex-wrap:wrap}
+.board-hint i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tr{fill:none;stroke:#7e9ed6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.78;transition:stroke .2s,opacity .2s}
+.tr.hot{stroke:#d6e5ff;stroke-width:2.3;opacity:1}
+.tr.grow{stroke-dasharray:100;stroke-dashoffset:100;animation:draw .75s cubic-bezier(.3,.7,.3,1) forwards}
+.tr.trunk{stroke:#5f7fb8;opacity:.7}
+.tr.dim{opacity:.25}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{fill:none;stroke:#eaf2ff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:2.5 97.5;stroke-dashoffset:100;animation:flowpulse 3.4s linear infinite;filter:drop-shadow(0 0 3px #8fb4ff)}
+@keyframes flowpulse{to{stroke-dashoffset:0}}
+.via{fill:#0b1934;stroke:#7e9ed6;stroke-width:1.5}
+.nd{cursor:pointer;outline:none}
+.nd .hit{fill:transparent}
+.nd .dot{fill:#0b1934;stroke:#a9c2ee;stroke-width:1.9;transition:r .15s}
+.nd.has .dot{fill:#a9c2ee}
+.nd .pad{fill:#a9c2ee}
+.nd .lbl{fill:#dce7ff;font-size:12.5px;font-weight:600;paint-order:stroke;stroke:#0b1934;stroke-width:4.5px;stroke-linejoin:round;letter-spacing:-.01em}
+.nd .cnt{fill:#ffc56b;font-weight:800}
+.nd:hover .lbl,.nd:focus-visible .lbl{fill:#fff}
+.nd:hover .dot,.nd:focus-visible .dot{r:6.5}
+.nd:focus-visible .hit{stroke:#ffc56b;stroke-width:1.5;stroke-dasharray:3 3}
+.nd.sel .dot,.nd.sel .pad{stroke:#fff;stroke-width:2.4;filter:drop-shadow(0 0 6px #9fc0ff)}
+.nd.sel .lbl{fill:#fff}
+.nd.dim{opacity:.25}
+.nd .ring{fill:none;stroke:#ffc56b;stroke-width:2;opacity:0}
+.nd.match .ring{opacity:1;animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{r:7;opacity:1}to{r:16;opacity:0}}
+.nd .chip-bg{fill:#10254b;stroke:var(--c);stroke-width:1.8}
+.nd.sel .chip-bg{fill:#173469;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 70%,transparent))}
+.nd .chip-t{fill:#fff;font-size:14px;font-weight:800}
+.nd .tog{fill:var(--c);font-size:15px;font-weight:800}
+.nd .root-bg{fill:#17346a;stroke:#b9cdf3;stroke-width:1.8}
+.nd .root-t{fill:#fff;font-size:15px;font-weight:850;letter-spacing:.12em}
+.nd .pin{stroke:#b9cdf3;stroke-width:2}
+.grow-in{animation:nodein .45s ease-out both}
+@keyframes nodein{from{opacity:0;transform:translateY(8px)}}
+.detail{margin-top:16px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.detail .path{font-size:12px;color:var(--ink-3);font-weight:600;grid-column:1/-1}
+.detail h3{font-size:20px;font-weight:850;letter-spacing:-.02em}
+.detail p{font-size:15px;color:var(--ink-2);margin-top:6px}
+.detail .spec{font-size:13px;background:var(--sunk);border-radius:10px;padding:12px 14px;color:var(--ink-2);align-self:start}
 .detail .spec b{color:var(--ink)}
-.detail .kids-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.detail .kids-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-content:flex-start}
 .detail .kids-list button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600}
 .detail .kids-list button:hover{border-color:var(--accent);color:var(--accent)}
 
-/* 작동 원리 */
-.flow{display:flex;align-items:stretch;gap:0;margin-top:22px;overflow-x:auto;padding:4px 2px 12px}
-.fstep{flex:1 0 150px;min-width:150px;padding:18px 16px;position:relative;cursor:pointer;transition:transform .15s,border-color .15s}
-.fstep:hover{transform:translateY(-2px)}
-.fstep[aria-pressed=true]{border-color:var(--accent)}
-.fstep .n{font-size:12px;font-weight:800;color:var(--accent)}
-.fstep h4{font-size:15px;font-weight:800;margin-top:4px}
-.fstep p{font-size:13px;color:var(--ink-3);margin-top:4px}
-.farrow{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
-.farrow svg{width:18px;height:18px}
-.flow-detail{margin-top:14px;padding:22px 24px;min-height:120px}
-.flow-detail h4{font-size:17px;font-weight:800}
-.flow-detail p{font-size:15px;color:var(--ink-2);margin-top:6px}
+/* 작동 원리: 계산 재생기 */
+.player{margin-top:20px;padding:22px 24px 18px}
+.track{display:flex;align-items:flex-start;overflow-x:auto;padding:4px 2px 10px}
+.tstep{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;width:84px;padding:0}
+.tstep .c{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;border:2px solid var(--line);background:var(--surface);color:var(--ink-3);transition:all .3s}
+.tstep span{font-size:12.5px;font-weight:700;color:var(--ink-3);text-align:center;line-height:1.3;word-break:keep-all}
+.tstep.done .c{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tstep.on .c{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+.tstep.on span,.tstep.done span{color:var(--ink)}
+.tlink{flex:1 0 28px;height:34px;position:relative;min-width:28px}
+.tlink::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:2px solid var(--line)}
+.tlink.done::before{border-color:var(--accent)}
+.tlink .pk{position:absolute;top:11px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);opacity:0}
+.tlink.run .pk{animation:packet .7s ease-in-out forwards}
+@keyframes packet{0%{left:0;opacity:1}100%{left:calc(100% - 12px);opacity:1}}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:0;align-items:stretch;margin-top:14px}
+.op-card,.val-card{background:var(--sunk);border-radius:16px;padding:20px 22px;min-height:240px}
+.op-card .n{font-size:12px;font-weight:800;color:var(--accent)}
+.op-card h4{font-size:20px;font-weight:850;letter-spacing:-.02em;margin-top:2px}
+.op-card p{font-size:15px;color:var(--ink-2);margin-top:6px}
+.op-card .note{margin-top:12px;font-size:14px;font-weight:700;color:var(--ink);background:var(--surface);border-radius:10px;padding:10px 12px;border-left:3px solid var(--accent)}
+.op-card .formula{background:var(--surface)}
+.beam{position:relative;display:flex;align-items:center;justify-content:center}
+.beam svg{width:100%;height:60px;overflow:visible}
+.beam .ln{stroke:var(--line);stroke-width:3;stroke-linecap:round;fill:none}
+.beam .flowln{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none;stroke-dasharray:6 10;animation:dash .6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.beam .chev{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:chev 1.2s ease-in-out infinite}
+.beam .chev:nth-of-type(2){animation-delay:.2s}.beam .chev:nth-of-type(3){animation-delay:.4s}
+@keyframes chev{0%,100%{opacity:.2}50%{opacity:1}}
+.beam.idle .flowln,.beam.idle .chev{animation-play-state:paused;opacity:.25}
+.beam-chip{position:absolute;top:50%;left:0;transform:translate(-50%,-150%);font-size:13px;font-weight:800;white-space:nowrap;padding:5px 10px;border-radius:999px;background:var(--ink);color:var(--surface);opacity:0;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.beam-chip.fly{animation:fly .95s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes fly{0%{left:0;opacity:0;transform:translate(-50%,-150%) scale(.8)}15%{opacity:1;transform:translate(-50%,-150%) scale(1)}85%{left:100%;opacity:1;transform:translate(-50%,-150%) scale(1)}100%{left:110%;opacity:0;transform:translate(-50%,-150%) scale(.6)}}
+.val-card{display:flex;flex-direction:column}
+.val-card .k{font-size:13px;font-weight:700;color:var(--ink-3)}
+.val-card .big{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.val-card .big b{font-size:52px;font-weight:850;letter-spacing:-.04em;line-height:1.05;transition:color .3s}
+.val-card .big span{font-size:20px;font-weight:800;color:var(--ink-3)}
+.val-card .big b.bump{animation:bump .5s ease-out}
+@keyframes bump{40%{transform:scale(1.08)}}
+.gauge{height:10px;border-radius:5px;background:var(--surface);margin-top:10px;overflow:hidden}
+.gauge i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .9s cubic-bezier(.3,.7,.3,1)}
+.ledger{list-style:none;margin-top:14px;font-size:14px}
+.ledger li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line);animation:ledgerin .45s ease-out both}
+.ledger li:first-child{border-top:none}
+.ledger li b{white-space:nowrap}
+.ledger li.neg b{color:var(--fall)}.ledger li.pos b{color:var(--rise)}
+.ledger li.total{border-top:2px solid var(--ink);font-weight:800}
+@keyframes ledgerin{from{opacity:0;transform:translateX(12px)}}
+.val-card .extra{margin-top:auto;padding-top:10px;font-size:14px;color:var(--ink-2)}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ctrl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2)}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl button svg{width:16px;height:16px}
+.ctrl #pl-play{background:var(--ink);color:var(--surface);border-color:var(--ink);width:44px;height:44px}
+.prog{flex:1;min-width:120px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.ctrl .ex{font-size:12.5px;color:var(--ink-3);width:100%}
 .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:var(--sunk);border-radius:10px;padding:12px 14px;margin-top:12px;overflow-x:auto;white-space:pre;color:var(--ink)}
 
 /* 검증 결과 */
@@ -283,8 +348,6 @@ footer p{margin-top:12px;max-width:760px}
 
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr}
-  .tree-wrap{grid-template-columns:1fr}
-  .detail{position:static}
   .metrics{grid-template-columns:1fr 1fr}
   .nav-links{display:none}
 }
@@ -303,9 +366,18 @@ footer p{margin-top:12px;max-width:760px}
   .cta-band{padding:32px 20px}
   .read dl{grid-template-columns:1fr;gap:2px}
   .read dd{margin-bottom:8px}
+  .detail{grid-template-columns:1fr;padding:18px}
+  .player{padding:16px}
+  .stage{grid-template-columns:1fr}
+  .beam{height:84px}
+  .beam svg{width:84px;height:60px;transform:rotate(90deg)}
+  .beam-chip.fly{animation-name:flyv}
+  .op-card,.val-card{min-height:0}
+  .val-card .big b{font-size:42px}
   .tabs{display:flex;width:100%}
   .tabs button{flex:1;padding:9px 8px}
 }
+@keyframes flyv{0%{top:0;left:50%;opacity:0;transform:translate(-50%,0) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1)}85%{top:70%;left:50%;opacity:1;transform:translate(-50%,0)}100%{top:85%;left:50%;opacity:0;transform:translate(-50%,0) scale(.6)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -317,7 +389,7 @@ footer p{margin-top:12px;max-width:760px}
 
 <header id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span>FU<b>ANT</b></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span><span>FU<b>ANT</b></span></a>
     <nav class="nav-links" aria-label="섹션">
       <a href="#purpose">목적</a><a href="#howto">사용 방법</a><a href="#features">기능 트리</a><a href="#how">작동 원리</a><a href="#results">검증 결과</a><a href="#limits">한계</a><a href="#stack">기술</a>
     </nav>
@@ -450,7 +522,7 @@ footer p{margin-top:12px;max-width:760px}
     <div class="sec-h reveal">
       <div class="k">FEATURE TREE</div>
       <h2>핵심 기능에서 세부 기능까지</h2>
-      <p>가지를 눌러 펼치고, 항목을 누르면 오른쪽에 자세한 설명이 나옵니다. 검색으로 원하는 기능을 바로 찾을 수 있습니다.</p>
+      <p>아래 줄기에서 핵심 기능이, 핵심 기능에서 세부 기능이 회로처럼 뻗어 나갑니다. 노드를 누르면 가지가 펼쳐지거나 접히고, 아래에 자세한 설명이 나옵니다.</p>
     </div>
     <div class="tree-tools reveal">
       <label class="tree-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -459,10 +531,13 @@ footer p{margin-top:12px;max-width:760px}
       <button class="btn ghost sm" id="tree-close" type="button">모두 접기</button>
       <span class="tree-count" id="tree-count"></span>
     </div>
-    <div class="tree-wrap">
-      <div class="card tree reveal" id="tree" role="tree" aria-label="기능 트리"></div>
-      <aside class="card detail reveal" id="detail" aria-live="polite"></aside>
+    <div class="board reveal">
+      <div class="board-scroll" id="board-scroll">
+        <svg id="board" role="tree" aria-label="기능 트리"></svg>
+      </div>
+      <div class="board-hint" aria-hidden="true"><span><i style="background:#a9c2ee"></i>누르면 펼치기·접기</span><span><i style="background:#ffc56b"></i>+숫자 = 접힌 세부 기능</span></div>
     </div>
+    <div class="card detail" id="detail" aria-live="polite"></div>
   </div>
 </section>
 
@@ -472,7 +547,7 @@ footer p{margin-top:12px;max-width:760px}
     <div class="sec-h reveal">
       <div class="k">HOW IT WORKS</div>
       <h2>숫자가 만들어지는 과정</h2>
-      <p>단계를 누르면 설명이 바뀝니다. <span class="easy-only">수식까지 보려면 <b>기술 상세</b> 모드로 바꾸세요.</span><span class="tech">기술 상세 모드에서는 실제 계산식도 함께 보여줍니다.</span></p>
+      <p>실제 분석 한 건을 영상처럼 재생합니다. 화살표를 타고 각 단계의 연산값이 현재값에 더해집니다. <span class="easy-only">수식까지 보려면 <b>기술 상세</b> 모드로 바꾸세요.</span><span class="tech">기술 상세 모드에서는 실제 계산식도 함께 보여줍니다.</span></p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px" class="reveal">
       <div class="tabs" role="tablist" aria-label="파이프라인" style="margin-top:0">
@@ -484,8 +559,34 @@ footer p{margin-top:12px;max-width:760px}
         <button type="button" data-mode="tech" aria-pressed="false">기술 상세</button>
       </div>
     </div>
-    <div class="flow reveal" id="flow"></div>
-    <div class="card flow-detail reveal" id="flow-detail" aria-live="polite"></div>
+    <div class="card player reveal" id="player">
+      <div class="track" id="track"></div>
+      <div class="stage">
+        <div class="op-card" id="op-card" aria-live="polite"></div>
+        <div class="beam idle" id="beam" aria-hidden="true">
+          <svg viewBox="0 0 150 60" preserveAspectRatio="none">
+            <path class="ln" d="M10 30 H120"/><path class="flowln" d="M10 30 H120"/>
+            <path class="chev" d="M106 20 L118 30 L106 40"/><path class="chev" d="M118 20 L130 30 L118 40"/><path class="chev" d="M130 20 L142 30 L130 40"/>
+          </svg>
+          <span class="beam-chip" id="beam-chip"></span>
+        </div>
+        <div class="val-card" aria-live="polite">
+          <div class="k" id="val-k"></div>
+          <div class="big"><b id="val-num">—</b><span id="val-unit"></span></div>
+          <div class="gauge"><i id="val-bar"></i></div>
+          <ol class="ledger" id="ledger"></ol>
+          <div class="extra" id="val-extra"></div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <button type="button" id="pl-restart" aria-label="처음부터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button type="button" id="pl-prev" aria-label="이전 단계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="pl-play" aria-label="일시정지"></button>
+        <button type="button" id="pl-next" aria-label="다음 단계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="prog" aria-hidden="true"><i id="pl-prog"></i></div>
+        <span class="ex" id="pl-ex"></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -550,7 +651,7 @@ footer p{margin-top:12px;max-width:760px}
 <footer>
   <div class="wrap">
     <div class="row">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span>FU<b>ANT</b></a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i style="height:7px"></i><i style="height:11px"></i><i style="height:16px"></i></span><span>FU<b>ANT</b></span></a>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px"><span>팀원 <b style="color:var(--ink-2)">이서준</b></span><a class="app-link" href="#">서비스</a><a class="gh-link" href="#" target="_blank" rel="noopener">GitHub</a></div>
     </div>
     <p>FUANT가 보여주는 확률과 순위는 과거 데이터로 학습한 모델의 추정치이며, 투자 권유나 수익 보장이 아닙니다. 시세는 yfinance에서 가져오며 지연되거나 틀릴 수 있습니다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있습니다.</p>
@@ -653,185 +754,389 @@ async function loadLive(){
 }
 loadLive();
 
-/* ════════ 기능 트리 ════════ */
+/* ════════ 기능 트리 (회로 기판) ════════ */
 const TREE = [
-  {id: 'analyze', em: '📈', c: 'var(--accent)', label: '종목 분석 (실현가능성)', tag: '25종목',
+  {id: 'analyze', em: '📈', c: '#6B9BFF', label: '종목 분석 (실현가능성)', s: '종목 분석', tag: '25종목',
    desc: '고른 종목을 지금 사서 정한 기간이 끝날 때 목표 수익 이상일 확률과, 같은 변동성의 종목보다 유리한지를 판정합니다.',
    spec: '<b>단기</b> 20거래일 · 목표 +5% / <b>장기</b> 100거래일 · 목표 +13%',
    kids: [
-    {label: '시세 수집', tag: 'yfinance', desc: '최근 3년 일봉(시가·고가·저가·종가·거래량)을 가져옵니다. 장이 끝나기 전의 미완성 봉은 버려 학습 데이터와 조건을 맞춥니다.',
+    {label: '시세 수집', s: '시세 수집', tag: 'yfinance', desc: '최근 3년 일봉(시가·고가·저가·종가·거래량)을 가져옵니다. 장이 끝나기 전의 미완성 봉은 버려 학습 데이터와 조건을 맞춥니다.',
      kids: [
-      {label: '10분 메모리 캐시', desc: '같은 종목을 10분 안에 다시 요청하면 저장된 시세를 씁니다.'},
-      {label: '미완성 당일 봉 제거', desc: '한국 시간 16:00 이전의 당일 봉은 확정되지 않은 값이라 제외합니다.'},
-      {label: 'KOSPI 지수 수집', desc: '시장 전체 흐름(KOSPI 수익률·변동성·추세)을 모델 입력으로 쓰기 위해 함께 가져옵니다.'},
+      {label: '10분 메모리 캐시', s: '10분 캐시', desc: '같은 종목을 10분 안에 다시 요청하면 저장된 시세를 씁니다.'},
+      {label: '미완성 당일 봉 제거', s: '미완성 봉 제거', desc: '한국 시간 16:00 이전의 당일 봉은 확정되지 않은 값이라 제외합니다.'},
+      {label: 'KOSPI 지수 수집', s: 'KOSPI 수집', desc: '시장 전체 흐름(KOSPI 수익률·변동성·추세)을 모델 입력으로 쓰기 위해 함께 가져옵니다.'},
      ]},
-    {label: '보조지표 계산', tag: 'ta', desc: '차트 분석에 쓰는 대표 지표를 계산합니다. 이 값들은 모델 입력이자 화면의 근거 설명에 쓰입니다.',
+    {label: '보조지표 계산', s: '보조지표', tag: 'ta', desc: '차트 분석에 쓰는 대표 지표를 계산합니다. 이 값들은 모델 입력이자 화면의 근거 설명에 쓰입니다.',
      kids: [
-      {label: 'MACD (12·26·9)', desc: '단기·장기 이동평균의 차이로 추세 전환을 봅니다.'},
-      {label: 'RSI (14)', desc: '최근 상승·하락 강도로 과매수·과매도를 봅니다.'},
-      {label: '스토캐스틱 (14·3·3)', desc: '최근 가격 범위에서 현재 위치를 봅니다.'},
-      {label: '볼린저 밴드 (20·2)', desc: '평균에서 표준편차 2배 범위로 가격의 위치와 변동성을 봅니다.'},
-      {label: '지수이동평균 5·20·60·120', desc: '기간별 평균 대비 현재가의 거리를 봅니다.'},
-      {label: 'ATR (14)', desc: '하루 평균 변동폭. 손절가 계산에도 씁니다.'},
+      {label: 'MACD (12·26·9)', s: 'MACD', desc: '단기·장기 이동평균의 차이로 추세 전환을 봅니다.'},
+      {label: 'RSI (14)', s: 'RSI', desc: '최근 상승·하락 강도로 과매수·과매도를 봅니다.'},
+      {label: '스토캐스틱 (14·3·3)', s: '스토캐스틱', desc: '최근 가격 범위에서 현재 위치를 봅니다.'},
+      {label: '볼린저 밴드 (20·2)', s: '볼린저 밴드', desc: '평균에서 표준편차 2배 범위로 가격의 위치와 변동성을 봅니다.'},
+      {label: '지수이동평균 5·20·60·120', s: 'EMA', desc: '기간별 평균 대비 현재가의 거리를 봅니다.'},
+      {label: 'ATR (14)', s: 'ATR', desc: '하루 평균 변동폭. 손절가 계산에도 씁니다.'},
      ]},
-    {label: '기준 확률 HV₀', tag: '변동성', desc: '방향을 예측하지 않고, 이 종목이 흔들리는 정도만으로 목표 수익에 닿을 확률을 계산합니다. 모든 판단의 출발점입니다.',
+    {label: '기준 확률 HV₀', s: '기준 확률', tag: '변동성', desc: '방향을 예측하지 않고, 이 종목이 흔들리는 정도만으로 목표 수익에 닿을 확률을 계산합니다. 모든 판단의 출발점입니다.',
      spec: '최근 2년 일간 수익률의 표준편차 σ, 수익률 ~ 정규분포(평균 0, σ√T) 가정<br>HV₀ = Φ(−ln(1+목표) / σ√T)'},
-    {label: 'XGBoost 모델 조정', tag: '머신러닝', desc: '36개 입력 지표로 "같은 날 다른 종목보다 위험 대비 성과가 좋을지"를 예측하고, 그 결과로 기준 확률을 조정합니다.',
+    {label: 'XGBoost 모델 조정', s: 'XGBoost', tag: '머신러닝', desc: '36개 입력 지표로 "같은 날 다른 종목보다 위험 대비 성과가 좋을지"를 예측하고, 그 결과로 기준 확률을 조정합니다.',
      kids: [
-      {label: '36개 입력 피처', desc: '신호 점수 8개, 원시 지표 10개, 수익률·거래량 5개, 자기 이력 대비 위치 4개, 52주 위치 2개, 시장·시장 대비 7개.'},
-      {label: '상대 라벨 (상위 30%)', desc: '같은 날 편입 종목 중 위험 조정 수익률(수익률 ÷ 변동성) 상위 30%를 정답 1로 학습합니다. 시장 전체 등락의 영향을 줄입니다.'},
-      {label: '결합 보정식', desc: '모델을 얼마나 믿을지 사람이 정하지 않고, 과거 실제 결과로 적합한 로지스틱 보정식이 정합니다.', spec: 'logit(조정 확률) = a + b·logit(HV₀) + c·(logit(p) − logit(평균))<br>단기 c = 0.50, 장기 c = 0.42'},
+      {label: '36개 입력 피처', s: '36개 피처', desc: '신호 점수 8개, 원시 지표 10개, 수익률·거래량 5개, 자기 이력 대비 위치 4개, 52주 위치 2개, 시장·시장 대비 7개.'},
+      {label: '상대 라벨 (상위 30%)', s: '상대 라벨', desc: '같은 날 편입 종목 중 위험 조정 수익률(수익률 ÷ 변동성) 상위 30%를 정답 1로 학습합니다. 시장 전체 등락의 영향을 줄입니다.'},
+      {label: '결합 보정식', s: '보정식', desc: '모델을 얼마나 믿을지 사람이 정하지 않고, 과거 실제 결과로 적합한 로지스틱 보정식이 정합니다.', spec: 'logit(조정 확률) = a + b·logit(HV₀) + c·(logit(p) − logit(평균))<br>단기 c = 0.50, 장기 c = 0.42'},
      ]},
-    {label: '뉴스 감성 분석', tag: 'Gemini', desc: '최근 30일 기사를 모아 Gemini가 기사별로 −1(매우 부정) ~ +1(매우 긍정) 점수를 매깁니다.',
+    {label: '뉴스 감성 분석', s: '뉴스 감성', tag: 'Gemini', desc: '최근 30일 기사를 모아 Gemini가 기사별로 −1(매우 부정) ~ +1(매우 긍정) 점수를 매깁니다.',
      kids: [
-      {label: '뉴스 수집', desc: '네이버 증권 종목 뉴스를 먼저 쓰고, 부족하면 Google 뉴스·Bing 뉴스 RSS로 보충합니다. 최대 10건, 중복 제목 제거.'},
-      {label: '기사별 AI 분석', desc: '최신 3건을 Gemini로 병렬 분석해 점수, 이유, 핵심 키워드를 받습니다. 결과는 1시간 캐시합니다.'},
-      {label: '호재·위험 보정', desc: '평균 +0.5 이상이면 호재(확률 ×1.10, +10점), −0.5 이하면 위험(×0.85, −15점, 등급 최대 관망)으로 반영합니다.'},
+      {label: '뉴스 수집', s: '뉴스 수집', desc: '네이버 증권 종목 뉴스를 먼저 쓰고, 부족하면 Google 뉴스·Bing 뉴스 RSS로 보충합니다. 최대 10건, 중복 제목 제거.'},
+      {label: '기사별 AI 분석', s: 'AI 기사 분석', desc: '최신 3건을 Gemini로 병렬 분석해 점수, 이유, 핵심 키워드를 받습니다. 결과는 1시간 캐시합니다.'},
+      {label: '호재·위험 보정', s: '호재·위험', desc: '평균 +0.5 이상이면 호재(확률 ×1.10, +10점), −0.5 이하면 위험(×0.85, −15점, 등급 최대 관망)으로 반영합니다.'},
      ]},
-    {label: '추천 점수·등급', tag: '0~100점', desc: '변동성 효과를 뺀, 모델이 더한 우위만으로 점수를 매깁니다. 변동성이 크다는 이유만으로 점수가 오르지 않습니다.',
+    {label: '추천 점수·등급', s: '점수·등급', tag: '0~100점', desc: '변동성 효과를 뺀, 모델이 더한 우위만으로 점수를 매깁니다. 변동성이 크다는 이유만으로 점수가 오르지 않습니다.',
      spec: '점수 = 50 + 50 × (조정 확률 − 중립 확률) ÷ max(중립, 100 − 중립) + 뉴스 보정<br>매수 70↑ · 관심 55↑ · 관망 40↑ · 회피'},
-    {label: '목표가·손절가', desc: '목표가는 현재가 × (1 + 목표 수익), 손절가는 현재가 − ATR × 2 입니다.'},
+    {label: '목표가·손절가', s: '목표·손절가', desc: '목표가는 현재가 × (1 + 목표 수익), 손절가는 현재가 − ATR × 2 입니다.'},
    ]},
-  {id: 'fast', em: '⚡', c: 'var(--watch)', label: '빠른 도달 종목 찾기', tag: '351종목',
+  {id: 'fast', em: '⚡', c: '#FFA62B', label: '빠른 도달 종목 찾기', s: '빠른 도달', tag: '351종목',
    desc: 'KOSPI200·KOSDAQ150 전체에서 목표 수익에 손절보다 먼저, 가장 빨리 닿을 것으로 예측되는 종목의 순위를 매깁니다.',
    spec: '목표 +4% / +8% / +10% · 손절 = 목표와 같은 폭 · 관찰 5·10·20·40거래일',
    kids: [
-    {label: '도달 판정 규칙', desc: '오늘 종가에 산다고 보고, 이후 장중 고가가 목표가에 닿으면 성공입니다. 장중 저가가 손절가에 먼저 닿으면 실패, 같은 날 둘 다 닿으면 일봉으로 순서를 알 수 없어 실패로 봅니다.'},
-    {label: '12개 XGBoost 모델', tag: '3×4', desc: '목표 3개 × 관찰 구간 4개마다 "그 기간 안에 손절보다 목표에 먼저 닿을 확률"을 따로 예측합니다.',
+    {label: '도달 판정 규칙', s: '도달 판정', desc: '오늘 종가에 산다고 보고, 이후 장중 고가가 목표가에 닿으면 성공입니다. 장중 저가가 손절가에 먼저 닿으면 실패, 같은 날 둘 다 닿으면 일봉으로 순서를 알 수 없어 실패로 봅니다.'},
+    {label: '12개 XGBoost 모델', s: '12개 모델', tag: '3×4', desc: '목표 3개 × 관찰 구간 4개마다 "그 기간 안에 손절보다 목표에 먼저 닿을 확률"을 따로 예측합니다.',
      kids: [
-      {label: 'Platt 확률 보정', desc: '모델 출력을 실제 성공 비율에 맞게 보정합니다. σ(a + b·logit(p)).'},
-      {label: '구간 간 일관성', desc: '긴 기간의 확률이 짧은 기간보다 작아지지 않도록 맞춥니다.'},
+      {label: 'Platt 확률 보정', s: 'Platt 보정', desc: '모델 출력을 실제 성공 비율에 맞게 보정합니다. σ(a + b·logit(p)).'},
+      {label: '구간 간 일관성', s: '구간 일관성', desc: '긴 기간의 확률이 짧은 기간보다 작아지지 않도록 맞춥니다.'},
      ]},
-    {label: '기대 도달일 순위', desc: '구간별 확률로 목표까지 걸릴 기대 거래일 수를 계산하고, 짧은 순서로 정렬합니다. 실패·미도달은 40일로 계산합니다.',
+    {label: '기대 도달일 순위', s: '기대 도달일', desc: '구간별 확률로 목표까지 걸릴 기대 거래일 수를 계산하고, 짧은 순서로 정렬합니다. 실패·미도달은 40일로 계산합니다.',
      spec: '기대 도달일 = 40 − (5·P5 + 5·P10 + 10·P20 + 20·P40)'},
-    {label: '매일 배치 스캔', tag: 'scan_fast.py', desc: '장 마감 후 351종목의 시세를 병렬로 받아 순위를 미리 계산해 파일로 저장합니다. 거래정지·신규 상장 종목은 자동 제외합니다.'},
-    {label: '검증 성능 표시', desc: '순위 화면에 구간별 "상위 10% 성공률 ÷ 평균"과 변동성 기준선을 함께 보여줘 모델의 실력을 직접 판단할 수 있게 합니다.'},
+    {label: '매일 배치 스캔', s: '배치 스캔', tag: 'scan_fast.py', desc: '장 마감 후 351종목의 시세를 병렬로 받아 순위를 미리 계산해 파일로 저장합니다. 거래정지·신규 상장 종목은 자동 제외합니다.'},
+    {label: '검증 성능 표시', s: '성능 표시', desc: '순위 화면에 구간별 "상위 10% 성공률 ÷ 평균"과 변동성 기준선을 함께 보여줘 모델의 실력을 직접 판단할 수 있게 합니다.'},
    ]},
-  {id: 'ui', em: '🖥️', c: 'var(--ok)', label: '화면과 알림', tag: 'Web',
+  {id: 'ui', em: '🖥️', c: '#3DD598', label: '화면과 알림', s: '화면·알림', tag: 'Web',
    desc: '분석 결과를 한 화면에서 읽을 수 있게 정리한 대시보드입니다.',
    kids: [
-    {label: '인터랙티브 주가 차트', tag: 'Plotly', desc: '6개월 캔들 차트에 볼린저 밴드, 20·60일 평균, MACD, 목표가·손절가 선을 함께 그립니다. 1·3개월로 확대할 수 있습니다.'},
-    {label: 'MACD 크로스 알림', desc: '열어 둔 종목을 5분마다 확인해 골든크로스(상승 전환)·데드크로스(하락 전환)를 표시합니다.'},
-    {label: '근거 설명', desc: '긍정 요인·주의 요인, 기술적 분석, 뉴스 요약, 확률 구성(기준 확률→모델→뉴스)을 탭으로 보여줍니다.'},
-    {label: '종목 검색', desc: '종목명·코드로 검색하고 섹터별로 묶어 보여줍니다. 키보드로도 조작할 수 있습니다.'},
-    {label: '다크 모드·모바일', desc: '시스템 설정을 따르는 다크 모드와 휴대폰 화면 레이아웃을 지원합니다.'},
+    {label: '인터랙티브 주가 차트', s: '주가 차트', tag: 'Plotly', desc: '6개월 캔들 차트에 볼린저 밴드, 20·60일 평균, MACD, 목표가·손절가 선을 함께 그립니다. 1·3개월로 확대할 수 있습니다.'},
+    {label: 'MACD 크로스 알림', s: 'MACD 알림', desc: '열어 둔 종목을 5분마다 확인해 골든크로스(상승 전환)·데드크로스(하락 전환)를 표시합니다.'},
+    {label: '근거 설명', s: '근거 설명', desc: '긍정 요인·주의 요인, 기술적 분석, 뉴스 요약, 확률 구성(기준 확률→모델→뉴스)을 탭으로 보여줍니다.'},
+    {label: '종목 검색', s: '종목 검색', desc: '종목명·코드로 검색하고 섹터별로 묶어 보여줍니다. 키보드로도 조작할 수 있습니다.'},
+    {label: '다크 모드·모바일', s: '다크·모바일', desc: '시스템 설정을 따르는 다크 모드와 휴대폰 화면 레이아웃을 지원합니다.'},
    ]},
-  {id: 'ml', em: '🧪', c: 'var(--accent-2)', label: '학습·검증 파이프라인', tag: 'Python',
+  {id: 'ml', em: '🧪', c: '#A68BFF', label: '학습·검증 파이프라인', s: '학습·검증', tag: 'Python',
    desc: '모델을 만들고, 얼마나 맞히는지 정직하게 재는 오프라인 도구 모음입니다.',
    kids: [
-    {label: '학습 유니버스', desc: '현재 KOSPI200 + KOSDAQ 시가총액 상위 150, 351종목으로 학습합니다.'},
-    {label: '시세 스냅샷', desc: '2016~2026년 10년치 시세를 파일로 고정해 매번 같은 데이터로 재현 가능하게 학습합니다.'},
-    {label: 'Walk-forward 검증', desc: '과거로만 학습하고 다음 1년을 맞혀 보는 과정을 5번 반복합니다. 정답 기간이 겹치지 않도록 사이에 간격(purge)을 둡니다.'},
-    {label: '하이퍼파라미터 튜닝', tag: 'Optuna', desc: 'TPE 탐색으로 XGBoost 설정을 찾습니다. 마지막 2개 구간은 튜닝에 쓰지 않고 최종 확인용으로 남깁니다.'},
-    {label: '비교 평가', desc: '같은 데이터로 로지스틱 회귀와 비교하고, 종목 고르기·시점 고르기 성능을 나눠서 측정합니다.'},
+    {label: '학습 유니버스', s: '학습 유니버스', desc: '현재 KOSPI200 + KOSDAQ 시가총액 상위 150, 351종목으로 학습합니다.'},
+    {label: '시세 스냅샷', s: '시세 스냅샷', desc: '2016~2026년 10년치 시세를 파일로 고정해 매번 같은 데이터로 재현 가능하게 학습합니다.'},
+    {label: 'Walk-forward 검증', s: 'Walk-forward', desc: '과거로만 학습하고 다음 1년을 맞혀 보는 과정을 5번 반복합니다. 정답 기간이 겹치지 않도록 사이에 간격(purge)을 둡니다.'},
+    {label: '하이퍼파라미터 튜닝', s: 'Optuna 튜닝', tag: 'Optuna', desc: 'TPE 탐색으로 XGBoost 설정을 찾습니다. 마지막 2개 구간은 튜닝에 쓰지 않고 최종 확인용으로 남깁니다.'},
+    {label: '비교 평가', s: '비교 평가', desc: '같은 데이터로 로지스틱 회귀와 비교하고, 종목 고르기·시점 고르기 성능을 나눠서 측정합니다.'},
    ]},
 ];
+const ROOT = {id: 'root', label: 'FUANT', s: 'FUANT', desc: 'FUANT의 전체 기능입니다. 아래 줄기에서 핵심 기능 4개가 뻗어 나가고, 각 핵심 기능에서 다시 세부 기능이 뻗어 나갑니다. 노드를 누르면 가지가 펼쳐지거나 접힙니다.', kids: TREE};
 
-/* 트리 렌더링 */
-let flat = [];
-function buildTree(){
-  flat = [];
-  const walk = (nodes, depth, path) => nodes.map((n, i) => {
-    const id = n.id || `${path.join('-')}-${i}`.replace(/^-/, '');
-    n._id = id; n._path = path; n._depth = depth; flat.push(n);
-    const has = !!n.kids?.length;
-    const lead = depth === 0 ? `<span class="em" style="--c-soft:color-mix(in srgb,${n.c} 16%,transparent)">${n.em}</span>`
-      : has ? `<svg class="tw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>` : '<span class="dot"></span>';
-    const tw0 = depth === 0 ? `<svg class="tw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M9 6l6 6-6 6"/></svg>` : '';
-    return `<li class="lv${Math.min(depth, 2)}" data-id="${id}" role="treeitem" aria-level="${depth + 1}">
-      <button class="node" type="button" data-id="${id}"${has ? ` aria-expanded="${depth === 0}"` : ''}>${lead}<span class="lbl">${esc(n.label)}</span>${n.tag ? `<span class="tag"${depth === 0 ? ' style="margin-left:auto"' : ''}>${esc(n.tag)}</span>` : ''}${depth === 0 ? tw0.replace('margin-left:auto', n.tag ? 'margin-left:0' : 'margin-left:auto') : ''}</button>
-      ${has ? `<div class="kids${depth === 0 ? '' : ' closed'}"><ul role="group">${walk(n.kids, depth + 1, [...path, n.label]).join('')}</ul></div>` : ''}
-    </li>`;
+/* 인덱스: _id, _path, _parent */
+const NODES = new Map();
+(function index(n, parent, path){
+  n._id = n.id || `${parent._id}.${parent.kids.indexOf(n)}`;
+  n._parent = parent; n._path = path; NODES.set(n._id, n);
+  (n.kids || []).forEach(k => index(k, n, n === ROOT ? [] : [...path, n.label]));
+})(ROOT, null, []);
+const ancestors = n => { const a = []; for(let p = n._parent; p; p = p._parent) a.push(p); return a; };
+const textW = (s, fs) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs * 1.02 : fs * .6), 0);
+
+const BT = {open: new Set(['root', ...TREE.map(n => n.id)]), sel: 'root', q: '', drawn: new Set(), first: true};
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+function layoutBoard(availW){
+  let slot = 0, leafK = 0;
+  const vis = [];
+  const place = (n, d) => {
+    n._d = d; vis.push(n);
+    const kids = n.kids && BT.open.has(n._id) ? n.kids : [];
+    n._vk = kids;
+    if(!kids.length){
+      const w = d <= 1 ? 3 : 1;
+      n._sx = slot + w / 2; slot += w;
+      n._stag = d >= 2 ? (leafK++ % 3) : 0;
+    } else {
+      kids.forEach(k => place(k, d + 1));
+      n._sx = (kids[0]._sx + kids[kids.length - 1]._sx) / 2; n._stag = 0;
+    }
+  };
+  place(ROOT, 0);
+  const maxD = Math.max(...vis.map(n => n._d));
+  const S = Math.max(46, (availW - 48) / slot);
+  const W = Math.round(slot * S + 48);
+  const GAP = [0, 104, 150, 170], STAG = 38;
+  const rowY = [];
+  rowY[maxD] = 46 + STAG * 2;
+  for(let d = maxD - 1; d >= 0; d--) rowY[d] = rowY[d + 1] + GAP[d + 1];
+  const H = rowY[0] + 74;
+  vis.forEach(n => { n._x = 24 + n._sx * S; n._y = rowY[n._d] - n._stag * STAG; });
+  return {vis, W, H, S};
+}
+
+/* 부모 → 자식 배선: 위로 올라가다 45° 꺾여 옆으로, 다시 45° 꺾여 위로 (바깥쪽 가지가 먼저 꺾여 서로 교차하지 않음) */
+function edgePaths(p){
+  const m = p._vk.length, gap = p._d === 0 ? 12 : p._d === 1 ? 7 : 5;
+  const y0 = p._d === 0 ? p._y - 17 : p._d === 1 ? p._y - 15 : p._y - 4;
+  const xs = p._vk.map((k, i) => p._x + (i - (m - 1) / 2) * gap);
+  const left = [], right = [];
+  p._vk.forEach((k, i) => { if(k._x < xs[i] - 1) left.push(i); else if(k._x > xs[i] + 1) right.push(i); });
+  return p._vk.map((k, i) => {
+    const x0 = xs[i], cx = k._x, yEnd = k._d === 1 ? k._y + 15 : k._y + 5;
+    const li = left.indexOf(i), ri = right.indexOf(i);
+    const rank = li >= 0 ? li : ri >= 0 ? right.length - 1 - ri : 0;
+    const yb = y0 - 12 - rank * 9, dx = cx - x0;
+    if(Math.abs(dx) < 1) return {id: k._id, d: `M${x0} ${y0}V${yEnd}`};
+    const j = Math.min(11, Math.abs(dx) / 2), sg = Math.sign(dx);
+    return {id: k._id, d: `M${x0.toFixed(1)} ${y0}V${yb}l${(sg * j).toFixed(1)} ${-j.toFixed(1)}H${(cx - sg * j).toFixed(1)}l${(sg * j).toFixed(1)} ${-j.toFixed(1)}V${yEnd}`};
   });
-  $('tree').innerHTML = `<ul>${walk(TREE, 0, []).join('')}</ul>`;
-  $('tree-count').textContent = `핵심 기능 ${TREE.length}개 · 세부 기능 ${flat.length - TREE.length}개`;
 }
-const byId = id => flat.find(n => n._id === id);
-function setOpen(li, open){
-  const btn = li.querySelector(':scope > .node'), kids = li.querySelector(':scope > .kids');
-  if(!kids) return; btn.setAttribute('aria-expanded', open); kids.classList.toggle('closed', !open);
+
+function matches(n){
+  const q = BT.q; if(!q) return false;
+  return (n.label + ' ' + (n.s || '') + ' ' + (n.desc || '') + ' ' + (n.tag || '')).toLowerCase().includes(q);
 }
-function showDetail(id){
-  const n = byId(id); if(!n) return;
-  document.querySelectorAll('.node[aria-current]').forEach(b => b.removeAttribute('aria-current'));
-  document.querySelector(`.node[data-id="${CSS.escape(id)}"]`)?.setAttribute('aria-current', 'true');
-  $('detail').innerHTML = `<div class="path">${n._path.length ? esc(n._path.join(' › ')) : '핵심 기능'}</div>
-    <h3>${n.em ? n.em + ' ' : ''}${esc(n.label)}</h3><p>${esc(n.desc)}</p>
-    ${n.spec ? `<div class="spec">${n.spec}</div>` : ''}
-    ${n.kids?.length ? `<div class="kids-list">${n.kids.map(k => `<button type="button" data-go="${k._id}">${esc(k.label)}</button>`).join('')}</div>` : ''}`;
-}
-function reveal(id){
-  let li = document.querySelector(`#tree li[data-id="${CSS.escape(id)}"]`);
-  for(let p = li?.parentElement?.closest('li'); p; p = p.parentElement?.closest('li')) setOpen(p, true);
-  showDetail(id);
-}
-buildTree(); showDetail('analyze');
-$('tree').addEventListener('click', e => {
-  const b = e.target.closest('.node'); if(!b) return;
-  const li = b.closest('li'), has = li.querySelector(':scope > .kids');
-  if(has) setOpen(li, b.getAttribute('aria-expanded') !== 'true');
-  showDetail(b.dataset.id);
-});
-$('detail').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if(b) reveal(b.dataset.go); });
-$('tree-open').onclick = () => document.querySelectorAll('#tree li').forEach(li => setOpen(li, true));
-$('tree-close').onclick = () => document.querySelectorAll('#tree li').forEach(li => setOpen(li, li.classList.contains('lv0') ? false : false));
-$('tree-q').addEventListener('input', e => {
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll('#tree li').forEach(li => {
-    const n = byId(li.dataset.id), lbl = li.querySelector(':scope > .node .lbl');
-    lbl.innerHTML = esc(n.label);
-    if(!q){ li.classList.remove('dim'); return; }
-    const hit = (n.label + ' ' + n.desc + ' ' + (n.tag || '')).toLowerCase().includes(q);
-    li.classList.toggle('dim', !hit);
-    if(hit){
-      const i = n.label.toLowerCase().indexOf(q);
-      if(i >= 0) lbl.innerHTML = esc(n.label.slice(0, i)) + '<mark>' + esc(n.label.slice(i, i + q.length)) + '</mark>' + esc(n.label.slice(i + q.length));
-      for(let p = li.parentElement.closest('li'); p; p = p.parentElement.closest('li')){ setOpen(p, true); p.classList.remove('dim'); }
+
+function renderBoard(){
+  const sc = $('board-scroll'), svg = $('board');
+  const L = layoutBoard(sc.clientWidth || 1000);
+  const sel = NODES.get(BT.sel), hotIds = new Set([sel._id, ...ancestors(sel).map(a => a._id)]);
+  const hits = new Set(BT.q ? [...NODES.values()].filter(matches).map(n => n._id) : []);
+  const lit = new Set(); hits.forEach(id => { const n = NODES.get(id); lit.add(id); ancestors(n).forEach(a => lit.add(a._id)); });
+  const dimOn = BT.q && hits.size;
+  let edges = '', pulses = '', nodes = '';
+  const fresh = new Set();
+  let pi = 0;
+  L.vis.forEach(p => {
+    if(!p._vk.length) return;
+    edgePaths(p).forEach(e => {
+      const isNew = !BT.first && !BT.drawn.has(e.id);
+      if(isNew) fresh.add(e.id);
+      const cls = ['tr', hotIds.has(e.id) ? 'hot' : '', isNew ? 'grow' : '', dimOn && !lit.has(e.id) ? 'dim' : ''].join(' ');
+      edges += `<path class="${cls}" pathLength="100" d="${e.d}"/>`;
+      if(!reduced) pulses += `<path class="pulse" pathLength="100" d="${e.d}" style="animation-delay:${-((pi * 977) % 3400)}ms;animation-duration:${2.8 + (pi % 5) * .35}s${isNew ? ';opacity:0' : ''}"/>`;
+      pi++;
+    });
+  });
+  /* 줄기: 루트 아래로 내려가는 버스 배선 */
+  const r = ROOT;
+  let trunk = '';
+  for(let i = -3; i <= 3; i++){
+    const x = r._x + i * 9, bend = Math.abs(i) > 1 ? Math.sign(i) * (Math.abs(i) - 1) * 16 : 0;
+    trunk += `<path class="tr trunk" d="M${x} ${r._y + 17}V${r._y + 34}${bend ? `l${bend} ${Math.abs(bend)}` : ''}V${L.H + 4}"/>`;
+  }
+  L.vis.forEach(n => {
+    const has = !!n.kids?.length, open = has && BT.open.has(n._id);
+    const cls = ['nd', has ? 'has' : '', open ? 'open' : '', n._id === BT.sel ? 'sel' : '', hits.has(n._id) ? 'match' : '',
+      dimOn && !lit.has(n._id) ? 'dim' : '', !BT.first && fresh.has(n._id) ? 'grow-in' : ''].join(' ');
+    const aria = `role="treeitem" aria-level="${n._d + 1}" tabindex="0" aria-label="${esc(n.label)}"${has ? ` aria-expanded="${open}"` : ''}`;
+    const x = n._x, y = n._y;
+    if(n._d === 0){
+      nodes += `<g class="${cls}" data-id="${n._id}" ${aria}>
+        <rect class="hit" x="${x - 70}" y="${y - 22}" width="140" height="44" rx="10"/>
+        ${[-40, -20, 0, 20, 40].map(o => `<line class="pin" x1="${x + o}" y1="${y + 17}" x2="${x + o}" y2="${y + 22}"/>`).join('')}
+        <rect class="root-bg" x="${x - 62}" y="${y - 17}" width="124" height="34" rx="8"/>
+        <text class="root-t" x="${x}" y="${y + 5.5}" text-anchor="middle">FUANT</text></g>`;
+    } else if(n._d === 1){
+      const t = `${n.em} ${n.s}`, w = textW(n.s, 14) + 62;
+      nodes += `<g class="${cls}" data-id="${n._id}" style="--c:${n.c}" ${aria}>
+        <rect class="hit" x="${x - w / 2 - 4}" y="${y - 19}" width="${w + 8}" height="38" rx="18"/>
+        <rect class="chip-bg" x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15"/>
+        <circle class="ring" cx="${x}" cy="${y}" r="7"/>
+        <text class="chip-t" x="${x - w / 2 + 14}" y="${y + 5}">${esc(t)}</text>
+        <text class="tog" x="${x + w / 2 - 16}" y="${y + 5.5}" text-anchor="middle">${open ? '−' : '+'}</text></g>`;
+    } else {
+      const s = n.s || n.label, cnt = has && !open ? ` +${n.kids.length}` : '';
+      const lw = textW(s + cnt, 12.5);
+      const below = open;
+      const ly = below ? y + 22 : y - 12;
+      const gap = 5, m = n._vk.length;
+      const shape = open
+        ? `<rect class="pad" x="${x - ((m - 1) * gap) / 2 - 6}" y="${y - 4}" width="${(m - 1) * gap + 12}" height="8" rx="4"/>`
+        : `<circle class="dot" cx="${x}" cy="${y}" r="5"/>`;
+      nodes += `<g class="${cls}" data-id="${n._id}" ${aria}>
+        <rect class="hit" x="${x - Math.max(lw / 2, 12) - 4}" y="${below ? y - 10 : ly - 15}" width="${Math.max(lw, 24) + 8}" height="${below ? 38 : 32}" rx="6"/>
+        <circle class="ring" cx="${x}" cy="${y}" r="7"/>${shape}
+        <text class="lbl" x="${x}" y="${ly}" text-anchor="middle">${esc(s)}${cnt ? `<tspan class="cnt">${cnt}</tspan>` : ''}</text></g>`;
     }
   });
-  if(q){ const first = flat.find(n => (n.label + ' ' + n.desc + ' ' + (n.tag || '')).toLowerCase().includes(q)); if(first) showDetail(first._id); }
-});
+  svg.setAttribute('width', L.W); svg.setAttribute('height', L.H);
+  svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
+  svg.innerHTML = `<g>${trunk}</g><g>${edges}</g><g>${pulses}</g><g>${nodes}</g>`;
+  /* 새로 그려진 가지가 다 자란 뒤 펄스 표시 */
+  if(fresh.size) setTimeout(() => svg.querySelectorAll('.pulse').forEach(p => p.style.opacity = ''), 800);
+  BT.drawn = new Set(L.vis.filter(n => n !== ROOT).map(n => n._id));
+  /* 폭이 바뀌면 선택한 노드가 가운데 오도록 기판 스크롤 */
+  if(BT.first || L.W !== BT.lastW){
+    const left = Math.max(0, sel._x - sc.clientWidth / 2);
+    if(sc.scrollTo) sc.scrollTo({left, behavior: BT.first || reduced ? 'auto' : 'smooth'}); else sc.scrollLeft = left;
+  }
+  BT.lastW = L.W; BT.first = false;
+  const total = NODES.size - 1, core = TREE.length;
+  $('tree-count').textContent = `핵심 기능 ${core}개 · 세부 기능 ${total - core}개 · 지금 ${L.vis.length - 1}개 표시`;
+}
 
-/* ════════ 작동 원리 ════════ */
+function showDetail(id){
+  const n = NODES.get(id); if(!n) return;
+  const kids = n.kids || [];
+  $('detail').innerHTML = `<div class="path">${n === ROOT ? '전체' : n._path.length ? esc(['FUANT', ...n._path].join(' › ')) : 'FUANT › 핵심 기능'}</div>
+    <div><h3>${n.em ? n.em + ' ' : ''}${esc(n.label)}</h3><p>${esc(n.desc)}</p>
+    ${kids.length ? `<div class="kids-list">${kids.map(k => `<button type="button" data-go="${k._id}">${esc(k.label)}</button>`).join('')}</div>` : ''}</div>
+    ${n.spec ? `<div class="spec">${n.spec}</div>` : '<div></div>'}`;
+}
+function selectNode(id, toggle){
+  const n = NODES.get(id); if(!n) return;
+  if(toggle && n.kids?.length && n !== ROOT){ BT.open.has(id) ? BT.open.delete(id) : BT.open.add(id); }
+  ancestors(n).forEach(a => BT.open.add(a._id));
+  BT.sel = id; renderBoard(); showDetail(id);
+}
+$('board').addEventListener('click', e => { const g = e.target.closest('.nd'); if(g) selectNode(g.dataset.id, true); });
+$('board').addEventListener('keydown', e => {
+  const g = e.target.closest('.nd'); if(!g) return;
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); const id = g.dataset.id; selectNode(id, true);
+    $('board').querySelector(`.nd[data-id="${CSS.escape(id)}"]`)?.focus(); }
+});
+$('detail').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if(b) selectNode(b.dataset.go, false); });
+$('tree-open').onclick = () => { NODES.forEach(n => { if(n.kids?.length) BT.open.add(n._id); }); renderBoard(); };
+$('tree-close').onclick = () => { BT.open = new Set(['root']); BT.sel = 'root'; renderBoard(); showDetail('root'); };
+$('tree-q').addEventListener('input', e => {
+  BT.q = e.target.value.trim().toLowerCase();
+  if(BT.q){
+    const hits = [...NODES.values()].filter(matches);
+    hits.forEach(n => ancestors(n).forEach(a => BT.open.add(a._id)));
+    if(hits.length){ BT.sel = hits[0]._id; showDetail(BT.sel); }
+  }
+  renderBoard();
+});
+let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(renderBoard, 150); });
+renderBoard(); showDetail('root');
+
+/* ════════ 작동 원리: 계산 재생기 ════════ */
 const FLOWS = {
-  analyze: [
-    {t: '시세·지표', s: '3년 일봉 + 보조지표', d: '종목과 KOSPI 지수의 최근 3년 시세를 받아 MACD, RSI, 볼린저 밴드 등 지표를 계산합니다.', f: 'yfinance 3y 일봉 → ta 라이브러리로 MACD·RSI·Stoch·BB·EMA·ATR\n→ 36개 피처 (가격 수준과 무관하게 정규화)'},
-    {t: '기준 확률', s: '변동성만으로', d: '방향은 가정하지 않고, 이 종목이 흔들리는 폭만으로 목표에 닿을 확률을 구합니다. 변동성이 클수록 높게 나옵니다.', f: 'σ = 최근 2년 일간 로그수익률 표준편차 × √252\nHV₀ = Φ( −ln(1+목표) / (σ·√(N/252)) )'},
-    {t: 'XGBoost', s: '차트 흐름 판단', d: 'AI 모델이 지금의 차트 흐름이 같은 날 다른 종목보다 유리한지 확률로 판단합니다.', f: 'p = XGBoost(36 피처)\n정답: 같은 날 위험조정수익률 상위 30% (평균 p ≈ 30.2%)'},
-    {t: '보정', s: '데이터가 정한 비중', d: '모델 판단을 기준 확률에 얼마나 반영할지 과거 실제 결과로 정한 식으로 합칩니다.', f: 'logit(조정) = a + b·logit(HV₀) + c·(logit(p) − logit(0.302))\n단기 a=−0.20, b=0.84, c=0.50'},
-    {t: '뉴스', s: 'Gemini 감성 점수', d: '최근 기사 3건을 AI가 읽고 뚜렷한 호재나 위험이 있으면 확률과 점수를 조정합니다.', f: '평균 점수 s ≥ +0.5 → 확률 ×1.10, +10점\ns ≤ −0.5 → 확률 ×0.85, −15점, 등급 최대 관망'},
-    {t: '판정', s: '실현가능성·등급', d: '최종 실현가능성(%)과, 같은 변동성 대비 우위로 매긴 추천 점수·등급을 보여줍니다.', f: '점수 = 50 + 50·(조정 − 중립)/max(중립, 100−중립) + 뉴스\n중립 = p 가 평균일 때의 조정 확률'},
-  ],
-  fast: [
-    {t: '배치 수집', s: '351종목 병렬', d: '장 마감 후 KOSPI200·KOSDAQ150 전체 종목의 시세를 8개씩 병렬로 받습니다.', f: 'ThreadPoolExecutor(8) · 실패 시 2회 재시도\n마지막 봉이 다른 종목보다 오래되면(거래정지) 제외'},
-    {t: '피처', s: '같은 36개 지표', d: '종목 분석과 같은 36개 지표를 마지막 날 기준으로 계산합니다.', f: 'build_features(지표, KOSPI) 의 마지막 행\n결측이 있으면 제외 (학습과 같은 조건)'},
-    {t: '12개 모델', s: '목표×기간별 확률', d: '목표 3개 × 기간 4개마다 "그 안에 손절보다 목표에 먼저 닿을 확률"을 예측합니다.', f: 'P(g, h) = Platt( XGB_g,h(피처) ),  g∈{4,8,10}%, h∈{5,10,20,40}일\nP(g,5) ≤ P(g,10) ≤ P(g,20) ≤ P(g,40) 로 정렬'},
-    {t: '기대 도달일', s: '빠르고 확실한 순', d: '구간별 확률로 기대 도달일을 계산해 짧은 순서로 정렬합니다.', f: 'E[min(T,40)] ≈ 40 − (5·P5 + 5·P10 + 10·P20 + 20·P40)\n실패·미도달 = 40일'},
-    {t: '순위 제공', s: '파일 → API → 화면', d: '결과를 파일로 저장하고, 서비스가 이 파일을 읽어 순위 화면과 이 페이지의 TOP 5에 보여줍니다.', f: 'rankings/fast_targets.json → GET /api/fast-targets?target=8&limit=50'},
-  ],
+  analyze: {
+    key: '실현가능성 (현재값)', unit: '%', max: 100, dec: 1,
+    ex: '예시: LG에너지솔루션 · 단기(20거래일, 목표 +5%) · 2026-12-17 실제 분석값',
+    steps: [
+      {t: '시세·지표', d: '종목과 KOSPI 지수의 최근 3년 시세를 받아 MACD, RSI, 볼린저 밴드 등 지표를 계산합니다.', note: '연 변동성 σ ≈ 54.7% (최근 2년)', chip: 'σ ≈ 54.7%',
+       f: 'yfinance 3y 일봉 → ta 라이브러리로 MACD·RSI·Stoch·BB·EMA·ATR\n→ 36개 피처 (가격 수준과 무관하게 정규화)'},
+      {t: '기준 확률', d: '방향은 가정하지 않고, 흔들리는 폭만으로 20거래일 뒤 +5% 이상일 확률을 구합니다. 이 값이 출발점입니다.', chip: '= 37.6%', op: ['set', 37.6], led: '기준 확률 HV₀',
+       f: 'HV₀ = Φ( −ln(1.05) / (0.547·√(20/252)) ) = 37.6%'},
+      {t: 'XGBoost', d: 'AI 모델이 지금의 차트 흐름이 같은 날 다른 종목보다 유리한지 판단합니다. 평균(30.2%)보다 낮으면 불리하다는 뜻입니다.', note: '모델 확률 24.4% < 평균 30.2% → 불리한 신호', chip: 'p = 24.4% ↓',
+       f: 'p = XGBoost(36 피처) = 0.244\n학습 평균(base rate) = 0.302'},
+      {t: '보정', d: '모델 판단을 기준 확률에 얼마나 반영할지, 과거 실제 결과로 정한 보정식으로 합칩니다.', chip: '−6.1%p', op: ['add', -6.1], led: '모델 보정 (c = 0.50)',
+       f: 'logit(조정) = a + b·logit(HV₀) + c·(logit(p) − logit(0.302))\n= −0.203 + 0.842·(−0.507) + 0.501·(−0.293) → 31.5%'},
+      {t: '뉴스', d: '최근 기사 3건을 AI가 읽었습니다. 평균 −0.45로 위험 기준(−0.5)에 닿지 않아 보정하지 않습니다.', chip: '×1.00', op: ['mul', 1], led: '뉴스 −0.45 → 보정 없음',
+       f: 's = −0.45 → −0.5 < s < +0.5 → 일반 (×1.00, ±0점)'},
+      {t: '판정', d: '최종 실현가능성은 31.5%입니다. 같은 변동성이라면 34.7%가 중립이므로 −3.2%p 불리해 추천 점수는 48점, 관망입니다.', chip: '48점 · 관망', op: ['final'], led: '= 실현가능성',
+       extra: '추천 점수 = 50 + 50 × (−3.2 ÷ 65.3) ≈ <b>48점 → 관망</b>',
+       f: '중립 = p 가 평균(0.302)일 때의 조정 확률 = 34.7%\n점수 = 50 + 50·(31.5 − 34.7)/max(34.7, 65.3) = 47.5 → 48'},
+    ]},
+  fast: {
+    key: '기대 도달일 (현재값)', unit: '일', max: 40, dec: 1,
+    ex: '예시: 유진테크 · 목표 +8% / 손절 −8% · 2026-12-17 실제 스캔값',
+    steps: [
+      {t: '배치 수집', d: '장 마감 후 351종목의 시세를 병렬로 받습니다. 거래정지·신규 상장 6종목은 빠집니다.', note: '351종목 수집 → 345종목 계산', chip: '345종목',
+       f: 'ThreadPoolExecutor(8) · 실패 시 2회 재시도\n결측 피처·오래된 봉 → 제외'},
+      {t: '12개 모델', d: '+8% 목표의 4개 모델이 5·10·20·40거래일 안에 손절보다 목표에 먼저 닿을 확률을 냅니다. 계산은 "못 닿으면 40일"에서 출발합니다.', note: 'P5 47.6% · P10 59.1% · P20 65.1% · P40 65.1%', chip: '출발 40일', op: ['set', 40], led: '출발값 (못 닿으면 40일)',
+       f: 'P(h) = Platt( XGB_8%,h(피처) ),  h ∈ {5, 10, 20, 40}\nP5 ≤ P10 ≤ P20 ≤ P40 로 정렬'},
+      {t: '0~5일', d: '첫 5일 동안 목표에 닿아 있을 확률(47.6%)만큼 기대 도달일이 줄어듭니다.', chip: '−5 × 0.476', op: ['add', -2.4], led: '0~5일 × P5 47.6%', f: '5 × 0.476 = 2.38 → −2.4일'},
+      {t: '5~10일', d: '다음 5일 동안은 10일 확률(59.1%)만큼 줄어듭니다.', chip: '−5 × 0.591', op: ['add', -3.0], led: '5~10일 × P10 59.1%', f: '5 × 0.591 = 2.96 → −3.0일'},
+      {t: '10~20일', d: '다음 10일 동안은 20일 확률(65.1%)만큼 줄어듭니다.', chip: '−10 × 0.651', op: ['add', -6.5], led: '10~20일 × P20 65.1%', f: '10 × 0.651 = 6.51 → −6.5일'},
+      {t: '20~40일', d: '마지막 20일 동안은 40일 확률(65.1%)만큼 줄어듭니다.', chip: '−20 × 0.651', op: ['add', -13.0], led: '20~40일 × P40 65.1%', f: '20 × 0.651 = 13.02 → −13.0일'},
+      {t: '순위', d: '기대 도달일 15.1일. 345종목 중 가장 짧아 +8% 목표 1위입니다.', chip: '1위', op: ['final'], led: '= 기대 도달일',
+       extra: '+8% 목표 345종목 중 <b>1위</b>', f: '기대 도달일 = 40 − (2.38 + 2.96 + 6.51 + 13.02) = 15.1일'},
+    ]},
 };
-const FS = {flow: 'analyze', i: 0};
-const ARROW = '<div class="farrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>';
-function renderFlow(){
-  const st = FLOWS[FS.flow];
-  $('flow').innerHTML = st.map((x, i) => `${i ? ARROW : ''}<button type="button" class="card fstep" data-i="${i}" aria-pressed="${i === FS.i}">
-    <div class="n">${String(i + 1).padStart(2, '0')}</div><h4>${esc(x.t)}</h4><p>${esc(x.s)}</p></button>`).join('');
-  const x = st[FS.i];
-  $('flow-detail').innerHTML = `<h4>${String(FS.i + 1).padStart(2, '0')} · ${esc(x.t)}</h4><p>${esc(x.d)}</p><div class="formula tech">${esc(x.f)}</div>`;
+const PL = {flow: 'analyze', i: 0, playing: !reduced, timer: null, shown: null, inView: false};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const STEP_MS = 3400;
+
+/* 0..i 단계를 순서대로 적용한 결과 (앞뒤로 이동해도 같은 값) */
+function valueAt(F, i){
+  let v = null; const led = [];
+  for(let k = 0; k <= i; k++){
+    const s = F.steps[k], op = s.op; if(!op) continue;
+    if(op[0] === 'set'){ v = op[1]; led.push({t: s.led, v: `${op[1].toFixed(F.dec)}${F.unit}`}); }
+    else if(op[0] === 'add'){ v = +(v + op[1]).toFixed(F.dec); led.push({t: s.led, v: `${op[1] > 0 ? '+' : op[1] < 0 ? '−' : '±'}${Math.abs(op[1]).toFixed(F.dec)}${F.unit === '%' ? '%p' : F.unit}`, c: op[1] < 0 ? 'neg' : op[1] > 0 ? 'pos' : ''}); }
+    else if(op[0] === 'mul'){ v = +(v * op[1]).toFixed(F.dec); led.push({t: s.led, v: `×${op[1].toFixed(2)}`}); }
+    else if(op[0] === 'final'){ led.push({t: s.led, v: `${v.toFixed(F.dec)}${F.unit}`, c: 'total'}); }
+  }
+  return {v, led};
 }
-$('flow').addEventListener('click', e => { const b = e.target.closest('.fstep'); if(b){ FS.i = +b.dataset.i; renderFlow(); stopAuto(); } });
-setupTabs(document.querySelector('#how .tabs'), t => { FS.flow = t.dataset.flow; FS.i = 0; renderFlow(); });
-renderFlow();
-/* 화면에 보이는 동안 단계 자동 진행 (사용자가 누르면 멈춤) */
-let auto = null;
-const stopAuto = () => { clearInterval(auto); auto = null; };
-if(!reduced){
-  new IntersectionObserver(es => es.forEach(e => {
-    if(e.isIntersecting && !auto && auto !== false){ auto = setInterval(() => { FS.i = (FS.i + 1) % FLOWS[FS.flow].length; renderFlow(); }, 3200); }
-    else if(!e.isIntersecting && auto){ clearInterval(auto); auto = null; }
-  }), {threshold: .5}).observe($('flow'));
-  $('flow').addEventListener('pointerdown', () => { stopAuto(); auto = false; });
+function tween(el, from, to, dec, ms){
+  if(reduced || from == null || from === to){ el.textContent = to == null ? '—' : to.toFixed(dec); return; }
+  const t0 = performance.now();
+  const tick = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (from + (to - from) * e).toFixed(dec); if(k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
 }
+function renderTrack(){
+  const F = FLOWS[PL.flow];
+  $('track').innerHTML = F.steps.map((s, i) => `${i ? `<div class="tlink" data-i="${i}"><span class="pk"></span></div>` : ''}
+    <button type="button" class="tstep" data-i="${i}" aria-label="${i + 1}단계 ${esc(s.t)}"><span class="c">${i + 1}</span><span>${esc(s.t)}</span></button>`).join('');
+  $('val-k').textContent = F.key; $('val-unit').textContent = F.unit; $('pl-ex').textContent = F.ex;
+}
+function showStep(i, animate){
+  const F = FLOWS[PL.flow], s = F.steps[i];
+  PL.i = i;
+  $('track').querySelectorAll('.tstep').forEach((b, k) => { b.classList.toggle('done', k < i); b.classList.toggle('on', k === i); });
+  $('track').querySelectorAll('.tlink').forEach(l => { const k = +l.dataset.i; l.classList.toggle('done', k <= i); l.classList.remove('run'); });
+  const run = $('track').querySelector(`.tlink[data-i="${i}"]`);
+  if(animate && run){ void run.offsetWidth; run.classList.add('run'); }
+  /* 단계 목록만 가로로 스크롤 (scrollIntoView 는 페이지 전체를 움직이므로 쓰지 않음) */
+  const tr = $('track'), cur = tr.querySelector(`.tstep[data-i="${i}"]`);
+  if(cur && tr.scrollWidth > tr.clientWidth && tr.scrollTo)
+    tr.scrollTo({left: cur.offsetLeft - tr.offsetLeft - (tr.clientWidth - cur.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth'});
+  $('op-card').innerHTML = `<div class="n">STEP ${String(i + 1).padStart(2, '0')} / ${String(F.steps.length).padStart(2, '0')}</div>
+    <h4>${esc(s.t)}</h4><p>${esc(s.d)}</p>${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}<div class="formula tech">${esc(s.f)}</div>`;
+  /* 화살표 위로 연산값이 날아가 현재값에 더해짐 */
+  const chip = $('beam-chip'), beam = $('beam');
+  chip.textContent = s.chip || '';
+  chip.classList.remove('fly'); beam.classList.toggle('idle', !animate);
+  if(animate && s.chip){ void chip.offsetWidth; chip.classList.add('fly'); }
+  const {v, led} = valueAt(F, i), prev = PL.shown;
+  const apply = () => {
+    const num = $('val-num');
+    tween(num, prev, v, F.dec, 800);
+    if(animate && v !== prev){ num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump'); }
+    $('val-bar').style.width = v == null ? '0%' : `${Math.max(0, Math.min(100, v / F.max * 100))}%`;
+    const oldN = $('ledger').children.length;
+    $('ledger').innerHTML = led.map((r, k) => `<li class="${r.c || ''}" style="${k < oldN || !animate ? 'animation:none' : ''}"><span>${esc(r.t)}</span><b>${esc(r.v)}</b></li>`).join('');
+    $('val-extra').innerHTML = s.extra || '';
+    PL.shown = v;
+  };
+  animate && s.chip && !reduced ? setTimeout(apply, 650) : apply();
+  /* 진행 막대 */
+  const bar = $('pl-prog');
+  bar.style.transition = 'none'; bar.style.width = `${i / F.steps.length * 100}%`;
+  if(PL.playing){ void bar.offsetWidth; bar.style.transition = `width ${STEP_MS}ms linear`; bar.style.width = `${(i + 1) / F.steps.length * 100}%`; }
+  else bar.style.width = `${(i + 1) / F.steps.length * 100}%`;
+}
+function schedule(){
+  clearTimeout(PL.timer);
+  if(!PL.playing || !PL.inView) return;
+  const F = FLOWS[PL.flow], last = PL.i >= F.steps.length - 1;
+  PL.timer = setTimeout(() => {
+    if(last){ PL.shown = null; showStep(0, true); } else showStep(PL.i + 1, true);
+    schedule();
+  }, last ? STEP_MS + 1800 : STEP_MS);
+}
+function setPlaying(on){
+  PL.playing = on;
+  $('pl-play').innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+  $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생');
+  $('beam').classList.toggle('idle', !on);
+  showStep(PL.i, false); schedule();
+}
+function go(i){ const n = FLOWS[PL.flow].steps.length; i = (i + n) % n; if(i < PL.i) PL.shown = valueAt(FLOWS[PL.flow], i).v; showStep(i, true); schedule(); }
+$('pl-play').onclick = () => setPlaying(!PL.playing);
+$('pl-next').onclick = () => go(PL.i + 1);
+$('pl-prev').onclick = () => go(PL.i - 1);
+$('pl-restart').onclick = () => { PL.shown = null; showStep(0, true); schedule(); };
+$('track').addEventListener('click', e => { const b = e.target.closest('.tstep'); if(b) go(+b.dataset.i); });
+setupTabs(document.querySelector('#how .tabs'), t => { PL.flow = t.dataset.flow; PL.shown = null; renderTrack(); showStep(0, true); schedule(); });
+renderTrack();
+$('pl-play').innerHTML = PL.playing ? ICON_PAUSE : ICON_PLAY;
+showStep(0, false);
+new IntersectionObserver(es => es.forEach(e => { PL.inView = e.isIntersecting; if(PL.inView && PL.playing){ showStep(PL.i, true); } schedule(); }), {threshold: .35}).observe($('player'));
 /* 보기 모드 */
 document.querySelectorAll('.mode button').forEach(b => b.onclick = () => {
   const tech = b.dataset.mode === 'tech';
