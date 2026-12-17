@@ -7,3 +7,5 @@ models/tuning/
 models/xgb_params.prev.json
 reports/
 __pycache__/
+models/fast/oof_*.parquet
+models/fast/cv_report_fast.json

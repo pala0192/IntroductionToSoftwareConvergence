@@ -155,6 +155,102 @@ def risk_adjusted_forward(df: pd.DataFrame, days: int) -> pd.Series:
     return fwd_log / (sigma * np.sqrt(days))
 
 
+def first_touch(df: pd.DataFrame, target_pct: float, stop_pct: float, max_h: int) -> pd.Series:
+    """
+    t일 종가에 샀을 때 '손절보다 목표에 먼저' 닿은 거래일 수 (1..max_h).
+    - 목표: t+j일 장중 고가 >= 종가×(1+목표)   / 손절: t+j일 장중 저가 <= 종가×(1−손절)
+    - 같은 날 둘 다 닿으면 손절로 처리 (일봉으로는 순서를 알 수 없음 → 보수적)
+    - 손절 먼저 또는 max_h일 내 미도달 → inf,  미래 데이터가 max_h일 미만 → NaN
+    """
+    close = df['Close'].to_numpy(float)
+    high = df['High'].to_numpy(float)
+    low = df['Low'].to_numpy(float)
+    n = len(close)
+    up = close * (1 + target_pct / 100.0)
+    down = close * (1 - stop_pct / 100.0)
+    tau = np.full(n, np.inf)
+    open_ = np.ones(n, dtype=bool)
+    for j in range(1, max_h + 1):
+        idx = np.arange(n) + j
+        ok = idx < n
+        hi = np.full(n, np.nan)
+        lo = np.full(n, np.nan)
+        hi[ok], lo[ok] = high[idx[ok]], low[idx[ok]]
+        stop_hit = open_ & (lo <= down)
+        tgt_hit = open_ & ~stop_hit & (hi >= up)
+        tau[tgt_hit] = j
+        open_ &= ~(stop_hit | tgt_hit)
+    tau[np.arange(n) + max_h >= n] = np.nan
+    return pd.Series(tau, index=df.index)
+
+
+# ── 빠른 목표 도달 모델 (train_fast.py 산출물) ─────────────────────────────
+FAST_DIR = os.path.join(MODEL_DIR, 'fast')
+FAST_META = os.path.join(FAST_DIR, 'metadata_fast.json')
+
+
+def fast_key(target_pct: float, horizon: int) -> str:
+    return f"t{target_pct:g}_h{int(horizon)}"
+
+
+def fast_model_path(target_pct: float, horizon: int) -> str:
+    return os.path.join(FAST_DIR, f'xgb_{fast_key(target_pct, horizon)}.json')
+
+
+def fast_oof_path(target_pct: float) -> str:
+    return os.path.join(FAST_DIR, f'oof_t{target_pct:g}.parquet')
+
+
+def platt(cal: dict, p):
+    """Platt 보정: 실제 확률 = σ(a + b·logit(p_model))"""
+    return 1.0 / (1.0 + np.exp(-(cal['a'] + cal['b'] * _logit(np.asarray(p, float)))))
+
+
+def expected_days(probs, horizons) -> np.ndarray:
+    """
+    기대 도달일 E[min(T, H)] (손절·미도달은 H일로 계산), 계단식 근사.
+    probs: (n, len(horizons)) 각 horizon 까지 '목표 먼저' 누적 확률. 구간 [h_{k-1}, h_k) 에서 P(h_k) 사용.
+    """
+    probs = np.atleast_2d(probs)
+    widths = np.diff([0] + list(horizons))
+    return horizons[-1] - probs @ widths
+
+
+class FastTargetStore:
+    """목표 × horizon 이진 분류기 묶음. 파일이 없으면 available=False."""
+
+    def __init__(self):
+        self.meta, self.models = None, {}
+        if not os.path.exists(FAST_META):
+            print(f"[FastTargetStore] ⚠️ {FAST_META} 없음 → train_fast.py 실행 필요")
+            return
+        from xgboost import XGBClassifier
+        with open(FAST_META, 'r', encoding='utf-8') as f:
+            self.meta = json.load(f)
+        for t in self.meta['targets']:
+            for h in self.meta['horizons']:
+                m = XGBClassifier()
+                m.load_model(fast_model_path(t, h))
+                self.models[fast_key(t, h)] = m
+
+    @property
+    def available(self) -> bool:
+        return self.meta is not None
+
+    def predict(self, X: pd.DataFrame) -> dict:
+        """X: build_features 결과의 행들 → {target: (n, H) 보정 확률, horizon 방향 단조 증가}"""
+        X = X[self.meta['features']]
+        out = {}
+        for t in self.meta['targets']:
+            cols = []
+            for h in self.meta['horizons']:
+                k = fast_key(t, h)
+                p = self.models[k].predict_proba(X)[:, 1]
+                cols.append(platt(self.meta['models'][k]['calibration'], p))
+            out[t] = np.maximum.accumulate(np.column_stack(cols), axis=1)
+        return out
+
+
 def _logit(p):
     p = np.clip(p, 1e-4, 1 - 1e-4)
     return np.log(p / (1 - p))

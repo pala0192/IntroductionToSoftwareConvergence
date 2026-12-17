@@ -1,0 +1,2342 @@
+{
+  "t4_h5": {
+    "target": 4.0,
+    "horizon": 5,
+    "n_trees": 130,
+    "calibration": {
+      "a": 0.019595570477043786,
+      "b": 1.0255389388022307
+    },
+    "oof": {
+      "rows": 424135,
+      "base_rate": 0.3973,
+      "auc": 0.6063,
+      "logloss_constant": 0.6719,
+      "logloss_calibrated": 0.6525,
+      "lift_top10": 1.222,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5899,
+        "lift_top10": 1.167
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 113,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.3498,
+          "target_positive_ratio": 0.3498
+        },
+        "val": {
+          "rows": 72895,
+          "trading_days": 252,
+          "date_from": "2020-03-05",
+          "date_to": "2021-03-16",
+          "tickers": 293,
+          "positive_ratio": 0.4593,
+          "target_positive_ratio": 0.4593
+        },
+        "test": {
+          "rows": 73901,
+          "trading_days": 252,
+          "date_from": "2021-03-24",
+          "date_to": "2022-04-15",
+          "tickers": 302,
+          "positive_ratio": 0.3565,
+          "target_positive_ratio": 0.3565
+        },
+        "test_metrics": {
+          "auc": 0.6194,
+          "logloss": 0.6292,
+          "brier": 0.2197
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 167,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.3789,
+          "target_positive_ratio": 0.3789
+        },
+        "val": {
+          "rows": 73865,
+          "trading_days": 252,
+          "date_from": "2021-03-17",
+          "date_to": "2022-04-08",
+          "tickers": 301,
+          "positive_ratio": 0.356,
+          "target_positive_ratio": 0.356
+        },
+        "test": {
+          "rows": 78108,
+          "trading_days": 252,
+          "date_from": "2022-04-18",
+          "date_to": "2023-04-21",
+          "tickers": 318,
+          "positive_ratio": 0.3703,
+          "target_positive_ratio": 0.3703
+        },
+        "test_metrics": {
+          "auc": 0.6143,
+          "logloss": 0.6397,
+          "brier": 0.2247
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 75,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.3755,
+          "target_positive_ratio": 0.3755
+        },
+        "val": {
+          "rows": 78017,
+          "trading_days": 252,
+          "date_from": "2022-04-11",
+          "date_to": "2023-04-14",
+          "tickers": 318,
+          "positive_ratio": 0.3741,
+          "target_positive_ratio": 0.3741
+        },
+        "test": {
+          "rows": 80728,
+          "trading_days": 252,
+          "date_from": "2023-04-24",
+          "date_to": "2024-05-03",
+          "tickers": 322,
+          "positive_ratio": 0.3786,
+          "target_positive_ratio": 0.3786
+        },
+        "test_metrics": {
+          "auc": 0.6237,
+          "logloss": 0.6393,
+          "brier": 0.2245
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 178,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.3744,
+          "target_positive_ratio": 0.3744
+        },
+        "val": {
+          "rows": 80708,
+          "trading_days": 252,
+          "date_from": "2023-04-17",
+          "date_to": "2024-04-25",
+          "tickers": 322,
+          "positive_ratio": 0.3731,
+          "target_positive_ratio": 0.3731
+        },
+        "test": {
+          "rows": 82572,
+          "trading_days": 252,
+          "date_from": "2024-05-07",
+          "date_to": "2025-05-21",
+          "tickers": 333,
+          "positive_ratio": 0.3986,
+          "target_positive_ratio": 0.3986
+        },
+        "test_metrics": {
+          "auc": 0.5901,
+          "logloss": 0.6581,
+          "brier": 0.2333
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 129,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.3738,
+          "target_positive_ratio": 0.3738
+        },
+        "val": {
+          "rows": 82517,
+          "trading_days": 252,
+          "date_from": "2024-04-26",
+          "date_to": "2025-05-14",
+          "tickers": 333,
+          "positive_ratio": 0.4008,
+          "target_positive_ratio": 0.4008
+        },
+        "test": {
+          "rows": 108826,
+          "trading_days": 321,
+          "date_from": "2025-05-22",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.4571,
+          "target_positive_ratio": 0.4571
+        },
+        "test_metrics": {
+          "auc": 0.5582,
+          "logloss": 0.683,
+          "brier": 0.2451
+        }
+      }
+    ]
+  },
+  "t4_h10": {
+    "target": 4.0,
+    "horizon": 10,
+    "n_trees": 58,
+    "calibration": {
+      "a": -0.010363757153238236,
+      "b": 0.9956153849599354
+    },
+    "oof": {
+      "rows": 421195,
+      "base_rate": 0.4645,
+      "auc": 0.5512,
+      "logloss_constant": 0.6906,
+      "logloss_calibrated": 0.6853,
+      "lift_top10": 1.068,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5427,
+        "lift_top10": 1.033
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 35,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.4396,
+          "target_positive_ratio": 0.4396
+        },
+        "val": {
+          "rows": 72940,
+          "trading_days": 252,
+          "date_from": "2020-03-16",
+          "date_to": "2021-03-23",
+          "tickers": 294,
+          "positive_ratio": 0.5344,
+          "target_positive_ratio": 0.5344
+        },
+        "test": {
+          "rows": 73971,
+          "trading_days": 252,
+          "date_from": "2021-04-07",
+          "date_to": "2022-04-29",
+          "tickers": 303,
+          "positive_ratio": 0.428,
+          "target_positive_ratio": 0.428
+        },
+        "test_metrics": {
+          "auc": 0.5651,
+          "logloss": 0.677,
+          "brier": 0.242
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 138,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.4621,
+          "target_positive_ratio": 0.4621
+        },
+        "val": {
+          "rows": 73901,
+          "trading_days": 252,
+          "date_from": "2021-03-24",
+          "date_to": "2022-04-15",
+          "tickers": 302,
+          "positive_ratio": 0.4384,
+          "target_positive_ratio": 0.4384
+        },
+        "test": {
+          "rows": 78265,
+          "trading_days": 252,
+          "date_from": "2022-05-02",
+          "date_to": "2023-05-09",
+          "tickers": 318,
+          "positive_ratio": 0.4518,
+          "target_positive_ratio": 0.4518
+        },
+        "test_metrics": {
+          "auc": 0.5723,
+          "logloss": 0.6814,
+          "brier": 0.2442
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 57,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.4583,
+          "target_positive_ratio": 0.4583
+        },
+        "val": {
+          "rows": 78108,
+          "trading_days": 252,
+          "date_from": "2022-04-18",
+          "date_to": "2023-04-21",
+          "tickers": 318,
+          "positive_ratio": 0.4482,
+          "target_positive_ratio": 0.4482
+        },
+        "test": {
+          "rows": 80776,
+          "trading_days": 252,
+          "date_from": "2023-05-10",
+          "date_to": "2024-05-21",
+          "tickers": 322,
+          "positive_ratio": 0.4603,
+          "target_positive_ratio": 0.4603
+        },
+        "test_metrics": {
+          "auc": 0.5625,
+          "logloss": 0.6819,
+          "brier": 0.2445
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 63,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.4568,
+          "target_positive_ratio": 0.4568
+        },
+        "val": {
+          "rows": 80728,
+          "trading_days": 252,
+          "date_from": "2023-04-24",
+          "date_to": "2024-05-03",
+          "tickers": 322,
+          "positive_ratio": 0.4607,
+          "target_positive_ratio": 0.4607
+        },
+        "test": {
+          "rows": 82696,
+          "trading_days": 252,
+          "date_from": "2024-05-22",
+          "date_to": "2025-06-05",
+          "tickers": 335,
+          "positive_ratio": 0.4768,
+          "target_positive_ratio": 0.4768
+        },
+        "test_metrics": {
+          "auc": 0.5167,
+          "logloss": 0.6916,
+          "brier": 0.2492
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 49,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.4556,
+          "target_positive_ratio": 0.4556
+        },
+        "val": {
+          "rows": 82572,
+          "trading_days": 252,
+          "date_from": "2024-05-07",
+          "date_to": "2025-05-21",
+          "tickers": 333,
+          "positive_ratio": 0.4635,
+          "target_positive_ratio": 0.4635
+        },
+        "test": {
+          "rows": 105487,
+          "trading_days": 311,
+          "date_from": "2025-06-09",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.4933,
+          "target_positive_ratio": 0.4933
+        },
+        "test_metrics": {
+          "auc": 0.5282,
+          "logloss": 0.6917,
+          "brier": 0.2493
+        }
+      }
+    ]
+  },
+  "t4_h20": {
+    "target": 4.0,
+    "horizon": 20,
+    "n_trees": 33,
+    "calibration": {
+      "a": -0.026451545544095696,
+      "b": 0.8775080777811283
+    },
+    "oof": {
+      "rows": 415335,
+      "base_rate": 0.4933,
+      "auc": 0.5301,
+      "logloss_constant": 0.6931,
+      "logloss_calibrated": 0.6916,
+      "lift_top10": 1.025,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5133,
+        "lift_top10": 0.98
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 45,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.4842,
+          "target_positive_ratio": 0.4842
+        },
+        "val": {
+          "rows": 73034,
+          "trading_days": 252,
+          "date_from": "2020-03-30",
+          "date_to": "2021-04-06",
+          "tickers": 294,
+          "positive_ratio": 0.5715,
+          "target_positive_ratio": 0.5715
+        },
+        "test": {
+          "rows": 74146,
+          "trading_days": 252,
+          "date_from": "2021-05-06",
+          "date_to": "2022-05-31",
+          "tickers": 303,
+          "positive_ratio": 0.4577,
+          "target_positive_ratio": 0.4577
+        },
+        "test_metrics": {
+          "auc": 0.5561,
+          "logloss": 0.6877,
+          "brier": 0.2473
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 93,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.5017,
+          "target_positive_ratio": 0.5017
+        },
+        "val": {
+          "rows": 73971,
+          "trading_days": 252,
+          "date_from": "2021-04-07",
+          "date_to": "2022-04-29",
+          "tickers": 303,
+          "positive_ratio": 0.4646,
+          "target_positive_ratio": 0.4646
+        },
+        "test": {
+          "rows": 78571,
+          "trading_days": 252,
+          "date_from": "2022-06-02",
+          "date_to": "2023-06-08",
+          "tickers": 318,
+          "positive_ratio": 0.4927,
+          "target_positive_ratio": 0.4927
+        },
+        "test_metrics": {
+          "auc": 0.5432,
+          "logloss": 0.6924,
+          "brier": 0.2496
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 32,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.4981,
+          "target_positive_ratio": 0.4981
+        },
+        "val": {
+          "rows": 78265,
+          "trading_days": 252,
+          "date_from": "2022-05-02",
+          "date_to": "2023-05-09",
+          "tickers": 318,
+          "positive_ratio": 0.4861,
+          "target_positive_ratio": 0.4861
+        },
+        "test": {
+          "rows": 80878,
+          "trading_days": 252,
+          "date_from": "2023-06-09",
+          "date_to": "2024-06-19",
+          "tickers": 324,
+          "positive_ratio": 0.494,
+          "target_positive_ratio": 0.494
+        },
+        "test_metrics": {
+          "auc": 0.5121,
+          "logloss": 0.6925,
+          "brier": 0.2497
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 13,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.4953,
+          "target_positive_ratio": 0.4953
+        },
+        "val": {
+          "rows": 80776,
+          "trading_days": 252,
+          "date_from": "2023-05-10",
+          "date_to": "2024-05-21",
+          "tickers": 322,
+          "positive_ratio": 0.4984,
+          "target_positive_ratio": 0.4984
+        },
+        "test": {
+          "rows": 82951,
+          "trading_days": 252,
+          "date_from": "2024-06-20",
+          "date_to": "2025-07-04",
+          "tickers": 335,
+          "positive_ratio": 0.513,
+          "target_positive_ratio": 0.513
+        },
+        "test_metrics": {
+          "auc": 0.5067,
+          "logloss": 0.6931,
+          "brier": 0.25
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 9,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.4942,
+          "target_positive_ratio": 0.4942
+        },
+        "val": {
+          "rows": 82696,
+          "trading_days": 252,
+          "date_from": "2024-05-22",
+          "date_to": "2025-06-05",
+          "tickers": 335,
+          "positive_ratio": 0.5041,
+          "target_positive_ratio": 0.5041
+        },
+        "test": {
+          "rows": 98789,
+          "trading_days": 291,
+          "date_from": "2025-07-07",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.5036,
+          "target_positive_ratio": 0.5036
+        },
+        "test_metrics": {
+          "auc": 0.5317,
+          "logloss": 0.6924,
+          "brier": 0.2496
+        }
+      }
+    ]
+  },
+  "t4_h40": {
+    "target": 4.0,
+    "horizon": 40,
+    "n_trees": 10,
+    "calibration": {
+      "a": -0.01255496226741518,
+      "b": 0.3050171444558982
+    },
+    "oof": {
+      "rows": 403642,
+      "base_rate": 0.4994,
+      "auc": 0.5152,
+      "logloss_constant": 0.6931,
+      "logloss_calibrated": 0.6929,
+      "lift_top10": 0.975,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5034,
+        "lift_top10": 0.966
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 3,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.4956,
+          "target_positive_ratio": 0.4956
+        },
+        "val": {
+          "rows": 73186,
+          "trading_days": 252,
+          "date_from": "2020-04-28",
+          "date_to": "2021-05-04",
+          "tickers": 294,
+          "positive_ratio": 0.5742,
+          "target_positive_ratio": 0.5742
+        },
+        "test": {
+          "rows": 74606,
+          "trading_days": 252,
+          "date_from": "2021-07-02",
+          "date_to": "2022-07-28",
+          "tickers": 305,
+          "positive_ratio": 0.4535,
+          "target_positive_ratio": 0.4535
+        },
+        "test_metrics": {
+          "auc": 0.52,
+          "logloss": 0.6924,
+          "brier": 0.2496
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 173,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.5124,
+          "target_positive_ratio": 0.5124
+        },
+        "val": {
+          "rows": 74146,
+          "trading_days": 252,
+          "date_from": "2021-05-06",
+          "date_to": "2022-05-31",
+          "tickers": 303,
+          "positive_ratio": 0.4644,
+          "target_positive_ratio": 0.4644
+        },
+        "test": {
+          "rows": 79152,
+          "trading_days": 252,
+          "date_from": "2022-07-29",
+          "date_to": "2023-08-03",
+          "tickers": 320,
+          "positive_ratio": 0.4987,
+          "target_positive_ratio": 0.4987
+        },
+        "test_metrics": {
+          "auc": 0.5266,
+          "logloss": 0.7,
+          "brier": 0.2531
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 16,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.5083,
+          "target_positive_ratio": 0.5083
+        },
+        "val": {
+          "rows": 78571,
+          "trading_days": 252,
+          "date_from": "2022-06-02",
+          "date_to": "2023-06-08",
+          "tickers": 318,
+          "positive_ratio": 0.5,
+          "target_positive_ratio": 0.5
+        },
+        "test": {
+          "rows": 81139,
+          "trading_days": 252,
+          "date_from": "2023-08-04",
+          "date_to": "2024-08-14",
+          "tickers": 325,
+          "positive_ratio": 0.51,
+          "target_positive_ratio": 0.51
+        },
+        "test_metrics": {
+          "auc": 0.5024,
+          "logloss": 0.693,
+          "brier": 0.2499
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 0,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.5049,
+          "target_positive_ratio": 0.5049
+        },
+        "val": {
+          "rows": 80878,
+          "trading_days": 252,
+          "date_from": "2023-06-09",
+          "date_to": "2024-06-19",
+          "tickers": 324,
+          "positive_ratio": 0.5063,
+          "target_positive_ratio": 0.5063
+        },
+        "test": {
+          "rows": 168745,
+          "trading_days": 503,
+          "date_from": "2024-08-16",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.515,
+          "target_positive_ratio": 0.515
+        },
+        "test_metrics": {
+          "auc": 0.5045,
+          "logloss": 0.6929,
+          "brier": 0.2499
+        }
+      }
+    ]
+  },
+  "t8_h5": {
+    "target": 8.0,
+    "horizon": 5,
+    "n_trees": 225,
+    "calibration": {
+      "a": 0.018974586132298805,
+      "b": 0.9703437792828283
+    },
+    "oof": {
+      "rows": 424135,
+      "base_rate": 0.2183,
+      "auc": 0.7073,
+      "logloss_constant": 0.5247,
+      "logloss_calibrated": 0.4774,
+      "lift_top10": 1.851,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.676,
+        "lift_top10": 1.714
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 149,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.1472,
+          "target_positive_ratio": 0.1472
+        },
+        "val": {
+          "rows": 72895,
+          "trading_days": 252,
+          "date_from": "2020-03-05",
+          "date_to": "2021-03-16",
+          "tickers": 293,
+          "positive_ratio": 0.2845,
+          "target_positive_ratio": 0.2845
+        },
+        "test": {
+          "rows": 73901,
+          "trading_days": 252,
+          "date_from": "2021-03-24",
+          "date_to": "2022-04-15",
+          "tickers": 302,
+          "positive_ratio": 0.1594,
+          "target_positive_ratio": 0.1594
+        },
+        "test_metrics": {
+          "auc": 0.6941,
+          "logloss": 0.406,
+          "brier": 0.1253
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 376,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.1839,
+          "target_positive_ratio": 0.1839
+        },
+        "val": {
+          "rows": 73865,
+          "trading_days": 252,
+          "date_from": "2021-03-17",
+          "date_to": "2022-04-08",
+          "tickers": 301,
+          "positive_ratio": 0.1606,
+          "target_positive_ratio": 0.1606
+        },
+        "test": {
+          "rows": 78108,
+          "trading_days": 252,
+          "date_from": "2022-04-18",
+          "date_to": "2023-04-21",
+          "tickers": 318,
+          "positive_ratio": 0.1669,
+          "target_positive_ratio": 0.1669
+        },
+        "test_metrics": {
+          "auc": 0.7068,
+          "logloss": 0.4129,
+          "brier": 0.1288
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 231,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.1797,
+          "target_positive_ratio": 0.1797
+        },
+        "val": {
+          "rows": 78017,
+          "trading_days": 252,
+          "date_from": "2022-04-11",
+          "date_to": "2023-04-14",
+          "tickers": 318,
+          "positive_ratio": 0.168,
+          "target_positive_ratio": 0.168
+        },
+        "test": {
+          "rows": 80728,
+          "trading_days": 252,
+          "date_from": "2023-04-24",
+          "date_to": "2024-05-03",
+          "tickers": 322,
+          "positive_ratio": 0.1918,
+          "target_positive_ratio": 0.1918
+        },
+        "test_metrics": {
+          "auc": 0.7086,
+          "logloss": 0.4448,
+          "brier": 0.1417
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 224,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.177,
+          "target_positive_ratio": 0.177
+        },
+        "val": {
+          "rows": 80708,
+          "trading_days": 252,
+          "date_from": "2023-04-17",
+          "date_to": "2024-04-25",
+          "tickers": 322,
+          "positive_ratio": 0.1891,
+          "target_positive_ratio": 0.1891
+        },
+        "test": {
+          "rows": 82572,
+          "trading_days": 252,
+          "date_from": "2024-05-07",
+          "date_to": "2025-05-21",
+          "tickers": 333,
+          "positive_ratio": 0.217,
+          "target_positive_ratio": 0.217
+        },
+        "test_metrics": {
+          "auc": 0.6972,
+          "logloss": 0.4814,
+          "brier": 0.1563
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 133,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.1788,
+          "target_positive_ratio": 0.1788
+        },
+        "val": {
+          "rows": 82517,
+          "trading_days": 252,
+          "date_from": "2024-04-26",
+          "date_to": "2025-05-14",
+          "tickers": 333,
+          "positive_ratio": 0.2173,
+          "target_positive_ratio": 0.2173
+        },
+        "test": {
+          "rows": 108826,
+          "trading_days": 321,
+          "date_from": "2025-05-22",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.3157,
+          "target_positive_ratio": 0.3157
+        },
+        "test_metrics": {
+          "auc": 0.6465,
+          "logloss": 0.5944,
+          "brier": 0.2043
+        }
+      }
+    ]
+  },
+  "t8_h10": {
+    "target": 8.0,
+    "horizon": 10,
+    "n_trees": 197,
+    "calibration": {
+      "a": -0.04076800865512919,
+      "b": 0.8918378372082902
+    },
+    "oof": {
+      "rows": 421195,
+      "base_rate": 0.335,
+      "auc": 0.654,
+      "logloss_constant": 0.6376,
+      "logloss_calibrated": 0.6029,
+      "lift_top10": 1.448,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.6328,
+        "lift_top10": 1.386
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 132,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.259,
+          "target_positive_ratio": 0.259
+        },
+        "val": {
+          "rows": 72940,
+          "trading_days": 252,
+          "date_from": "2020-03-16",
+          "date_to": "2021-03-23",
+          "tickers": 294,
+          "positive_ratio": 0.4366,
+          "target_positive_ratio": 0.4366
+        },
+        "test": {
+          "rows": 73971,
+          "trading_days": 252,
+          "date_from": "2021-04-07",
+          "date_to": "2022-04-29",
+          "tickers": 303,
+          "positive_ratio": 0.2639,
+          "target_positive_ratio": 0.2639
+        },
+        "test_metrics": {
+          "auc": 0.6557,
+          "logloss": 0.5466,
+          "brier": 0.183
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 463,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.3042,
+          "target_positive_ratio": 0.3042
+        },
+        "val": {
+          "rows": 73901,
+          "trading_days": 252,
+          "date_from": "2021-03-24",
+          "date_to": "2022-04-15",
+          "tickers": 302,
+          "positive_ratio": 0.272,
+          "target_positive_ratio": 0.272
+        },
+        "test": {
+          "rows": 78265,
+          "trading_days": 252,
+          "date_from": "2022-05-02",
+          "date_to": "2023-05-09",
+          "tickers": 318,
+          "positive_ratio": 0.2846,
+          "target_positive_ratio": 0.2846
+        },
+        "test_metrics": {
+          "auc": 0.6642,
+          "logloss": 0.5633,
+          "brier": 0.191
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 196,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.2987,
+          "target_positive_ratio": 0.2987
+        },
+        "val": {
+          "rows": 78108,
+          "trading_days": 252,
+          "date_from": "2022-04-18",
+          "date_to": "2023-04-21",
+          "tickers": 318,
+          "positive_ratio": 0.2835,
+          "target_positive_ratio": 0.2835
+        },
+        "test": {
+          "rows": 80776,
+          "trading_days": 252,
+          "date_from": "2023-05-10",
+          "date_to": "2024-05-21",
+          "tickers": 322,
+          "positive_ratio": 0.3155,
+          "target_positive_ratio": 0.3155
+        },
+        "test_metrics": {
+          "auc": 0.6685,
+          "logloss": 0.5838,
+          "brier": 0.1999
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 215,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.2959,
+          "target_positive_ratio": 0.2959
+        },
+        "val": {
+          "rows": 80728,
+          "trading_days": 252,
+          "date_from": "2023-04-24",
+          "date_to": "2024-05-03",
+          "tickers": 322,
+          "positive_ratio": 0.3124,
+          "target_positive_ratio": 0.3124
+        },
+        "test": {
+          "rows": 82696,
+          "trading_days": 252,
+          "date_from": "2024-05-22",
+          "date_to": "2025-06-05",
+          "tickers": 335,
+          "positive_ratio": 0.348,
+          "target_positive_ratio": 0.348
+        },
+        "test_metrics": {
+          "auc": 0.6292,
+          "logloss": 0.6243,
+          "brier": 0.2172
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 109,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.2972,
+          "target_positive_ratio": 0.2972
+        },
+        "val": {
+          "rows": 82572,
+          "trading_days": 252,
+          "date_from": "2024-05-07",
+          "date_to": "2025-05-21",
+          "tickers": 333,
+          "positive_ratio": 0.3345,
+          "target_positive_ratio": 0.3345
+        },
+        "test": {
+          "rows": 105487,
+          "trading_days": 311,
+          "date_from": "2025-06-09",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.4269,
+          "target_positive_ratio": 0.4269
+        },
+        "test_metrics": {
+          "auc": 0.5838,
+          "logloss": 0.6719,
+          "brier": 0.2399
+        }
+      }
+    ]
+  },
+  "t8_h20": {
+    "target": 8.0,
+    "horizon": 20,
+    "n_trees": 100,
+    "calibration": {
+      "a": -0.03436061002936817,
+      "b": 0.8423421029065282
+    },
+    "oof": {
+      "rows": 415335,
+      "base_rate": 0.4379,
+      "auc": 0.5942,
+      "logloss_constant": 0.6854,
+      "logloss_calibrated": 0.6689,
+      "lift_top10": 1.18,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5865,
+        "lift_top10": 1.171
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 99,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.3791,
+          "target_positive_ratio": 0.3791
+        },
+        "val": {
+          "rows": 73034,
+          "trading_days": 252,
+          "date_from": "2020-03-30",
+          "date_to": "2021-04-06",
+          "tickers": 294,
+          "positive_ratio": 0.5667,
+          "target_positive_ratio": 0.5667
+        },
+        "test": {
+          "rows": 74146,
+          "trading_days": 252,
+          "date_from": "2021-05-06",
+          "date_to": "2022-05-31",
+          "tickers": 303,
+          "positive_ratio": 0.3573,
+          "target_positive_ratio": 0.3573
+        },
+        "test_metrics": {
+          "auc": 0.622,
+          "logloss": 0.6304,
+          "brier": 0.2202
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 224,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.4251,
+          "target_positive_ratio": 0.4251
+        },
+        "val": {
+          "rows": 73971,
+          "trading_days": 252,
+          "date_from": "2021-04-07",
+          "date_to": "2022-04-29",
+          "tickers": 303,
+          "positive_ratio": 0.3701,
+          "target_positive_ratio": 0.3701
+        },
+        "test": {
+          "rows": 78571,
+          "trading_days": 252,
+          "date_from": "2022-06-02",
+          "date_to": "2023-06-08",
+          "tickers": 318,
+          "positive_ratio": 0.4153,
+          "target_positive_ratio": 0.4153
+        },
+        "test_metrics": {
+          "auc": 0.6211,
+          "logloss": 0.6567,
+          "brier": 0.2326
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 139,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.4182,
+          "target_positive_ratio": 0.4182
+        },
+        "val": {
+          "rows": 78265,
+          "trading_days": 252,
+          "date_from": "2022-05-02",
+          "date_to": "2023-05-09",
+          "tickers": 318,
+          "positive_ratio": 0.4059,
+          "target_positive_ratio": 0.4059
+        },
+        "test": {
+          "rows": 80878,
+          "trading_days": 252,
+          "date_from": "2023-06-09",
+          "date_to": "2024-06-19",
+          "tickers": 324,
+          "positive_ratio": 0.4269,
+          "target_positive_ratio": 0.4269
+        },
+        "test_metrics": {
+          "auc": 0.5954,
+          "logloss": 0.6671,
+          "brier": 0.2374
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 74,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.4154,
+          "target_positive_ratio": 0.4154
+        },
+        "val": {
+          "rows": 80776,
+          "trading_days": 252,
+          "date_from": "2023-05-10",
+          "date_to": "2024-05-21",
+          "tickers": 322,
+          "positive_ratio": 0.4276,
+          "target_positive_ratio": 0.4276
+        },
+        "test": {
+          "rows": 82951,
+          "trading_days": 252,
+          "date_from": "2024-06-20",
+          "date_to": "2025-07-04",
+          "tickers": 335,
+          "positive_ratio": 0.4645,
+          "target_positive_ratio": 0.4645
+        },
+        "test_metrics": {
+          "auc": 0.5537,
+          "logloss": 0.6877,
+          "brier": 0.2472
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 44,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.4158,
+          "target_positive_ratio": 0.4158
+        },
+        "val": {
+          "rows": 82696,
+          "trading_days": 252,
+          "date_from": "2024-05-22",
+          "date_to": "2025-06-05",
+          "tickers": 335,
+          "positive_ratio": 0.4489,
+          "target_positive_ratio": 0.4489
+        },
+        "test": {
+          "rows": 98789,
+          "trading_days": 291,
+          "date_from": "2025-07-07",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.5029,
+          "target_positive_ratio": 0.5029
+        },
+        "test_metrics": {
+          "auc": 0.509,
+          "logloss": 0.6955,
+          "brier": 0.2512
+        }
+      }
+    ]
+  },
+  "t8_h40": {
+    "target": 8.0,
+    "horizon": 40,
+    "n_trees": 38,
+    "calibration": {
+      "a": -0.02997495507002053,
+      "b": 0.7092093440584976
+    },
+    "oof": {
+      "rows": 403642,
+      "base_rate": 0.4969,
+      "auc": 0.5521,
+      "logloss_constant": 0.6931,
+      "logloss_calibrated": 0.689,
+      "lift_top10": 1.056,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5422,
+        "lift_top10": 1.051
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 34,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.4635,
+          "target_positive_ratio": 0.4635
+        },
+        "val": {
+          "rows": 73186,
+          "trading_days": 252,
+          "date_from": "2020-04-28",
+          "date_to": "2021-05-04",
+          "tickers": 294,
+          "positive_ratio": 0.6264,
+          "target_positive_ratio": 0.6264
+        },
+        "test": {
+          "rows": 74606,
+          "trading_days": 252,
+          "date_from": "2021-07-02",
+          "date_to": "2022-07-28",
+          "tickers": 305,
+          "positive_ratio": 0.4107,
+          "target_positive_ratio": 0.4107
+        },
+        "test_metrics": {
+          "auc": 0.5949,
+          "logloss": 0.6704,
+          "brier": 0.2388
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 131,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.5061,
+          "target_positive_ratio": 0.5061
+        },
+        "val": {
+          "rows": 74146,
+          "trading_days": 252,
+          "date_from": "2021-05-06",
+          "date_to": "2022-05-31",
+          "tickers": 303,
+          "positive_ratio": 0.417,
+          "target_positive_ratio": 0.417
+        },
+        "test": {
+          "rows": 79152,
+          "trading_days": 252,
+          "date_from": "2022-07-29",
+          "date_to": "2023-08-03",
+          "tickers": 320,
+          "positive_ratio": 0.4872,
+          "target_positive_ratio": 0.4872
+        },
+        "test_metrics": {
+          "auc": 0.5429,
+          "logloss": 0.6977,
+          "brier": 0.252
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 40,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.4971,
+          "target_positive_ratio": 0.4971
+        },
+        "val": {
+          "rows": 78571,
+          "trading_days": 252,
+          "date_from": "2022-06-02",
+          "date_to": "2023-06-08",
+          "tickers": 318,
+          "positive_ratio": 0.4875,
+          "target_positive_ratio": 0.4875
+        },
+        "test": {
+          "rows": 81139,
+          "trading_days": 252,
+          "date_from": "2023-08-04",
+          "date_to": "2024-08-14",
+          "tickers": 325,
+          "positive_ratio": 0.4865,
+          "target_positive_ratio": 0.4865
+        },
+        "test_metrics": {
+          "auc": 0.5384,
+          "logloss": 0.6902,
+          "brier": 0.2486
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 29,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.4918,
+          "target_positive_ratio": 0.4918
+        },
+        "val": {
+          "rows": 80878,
+          "trading_days": 252,
+          "date_from": "2023-06-09",
+          "date_to": "2024-06-19",
+          "tickers": 324,
+          "positive_ratio": 0.4968,
+          "target_positive_ratio": 0.4968
+        },
+        "test": {
+          "rows": 168745,
+          "trading_days": 503,
+          "date_from": "2024-08-16",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.5445,
+          "target_positive_ratio": 0.5445
+        },
+        "test_metrics": {
+          "auc": 0.4938,
+          "logloss": 0.6945,
+          "brier": 0.2506
+        }
+      }
+    ]
+  },
+  "t10_h5": {
+    "target": 10.0,
+    "horizon": 5,
+    "n_trees": 278,
+    "calibration": {
+      "a": -0.03575961708710952,
+      "b": 0.925667328802095
+    },
+    "oof": {
+      "rows": 424135,
+      "base_rate": 0.16,
+      "auc": 0.7327,
+      "logloss_constant": 0.4397,
+      "logloss_calibrated": 0.3923,
+      "lift_top10": 2.148,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.6965,
+        "lift_top10": 1.94
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 277,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.0955,
+          "target_positive_ratio": 0.0955
+        },
+        "val": {
+          "rows": 72895,
+          "trading_days": 252,
+          "date_from": "2020-03-05",
+          "date_to": "2021-03-16",
+          "tickers": 293,
+          "positive_ratio": 0.215,
+          "target_positive_ratio": 0.215
+        },
+        "test": {
+          "rows": 73901,
+          "trading_days": 252,
+          "date_from": "2021-03-24",
+          "date_to": "2022-04-15",
+          "tickers": 302,
+          "positive_ratio": 0.1071,
+          "target_positive_ratio": 0.1071
+        },
+        "test_metrics": {
+          "auc": 0.7188,
+          "logloss": 0.3106,
+          "brier": 0.0896
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 357,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.1275,
+          "target_positive_ratio": 0.1275
+        },
+        "val": {
+          "rows": 73865,
+          "trading_days": 252,
+          "date_from": "2021-03-17",
+          "date_to": "2022-04-08",
+          "tickers": 301,
+          "positive_ratio": 0.1085,
+          "target_positive_ratio": 0.1085
+        },
+        "test": {
+          "rows": 78108,
+          "trading_days": 252,
+          "date_from": "2022-04-18",
+          "date_to": "2023-04-21",
+          "tickers": 318,
+          "positive_ratio": 0.1102,
+          "target_positive_ratio": 0.1102
+        },
+        "test_metrics": {
+          "auc": 0.7322,
+          "logloss": 0.3126,
+          "brier": 0.091
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 230,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.1239,
+          "target_positive_ratio": 0.1239
+        },
+        "val": {
+          "rows": 78017,
+          "trading_days": 252,
+          "date_from": "2022-04-11",
+          "date_to": "2023-04-14",
+          "tickers": 318,
+          "positive_ratio": 0.1107,
+          "target_positive_ratio": 0.1107
+        },
+        "test": {
+          "rows": 80728,
+          "trading_days": 252,
+          "date_from": "2023-04-24",
+          "date_to": "2024-05-03",
+          "tickers": 322,
+          "positive_ratio": 0.138,
+          "target_positive_ratio": 0.138
+        },
+        "test_metrics": {
+          "auc": 0.7252,
+          "logloss": 0.3621,
+          "brier": 0.1092
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 359,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.1211,
+          "target_positive_ratio": 0.1211
+        },
+        "val": {
+          "rows": 80708,
+          "trading_days": 252,
+          "date_from": "2023-04-17",
+          "date_to": "2024-04-25",
+          "tickers": 322,
+          "positive_ratio": 0.1357,
+          "target_positive_ratio": 0.1357
+        },
+        "test": {
+          "rows": 82572,
+          "trading_days": 252,
+          "date_from": "2024-05-07",
+          "date_to": "2025-05-21",
+          "tickers": 333,
+          "positive_ratio": 0.1572,
+          "target_positive_ratio": 0.1572
+        },
+        "test_metrics": {
+          "auc": 0.7228,
+          "logloss": 0.3931,
+          "brier": 0.1215
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 231,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.1233,
+          "target_positive_ratio": 0.1233
+        },
+        "val": {
+          "rows": 82517,
+          "trading_days": 252,
+          "date_from": "2024-04-26",
+          "date_to": "2025-05-14",
+          "tickers": 333,
+          "positive_ratio": 0.1574,
+          "target_positive_ratio": 0.1574
+        },
+        "test": {
+          "rows": 108826,
+          "trading_days": 321,
+          "date_from": "2025-05-22",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.2503,
+          "target_positive_ratio": 0.2503
+        },
+        "test_metrics": {
+          "auc": 0.6714,
+          "logloss": 0.5288,
+          "brier": 0.1754
+        }
+      }
+    ]
+  },
+  "t10_h10": {
+    "target": 10.0,
+    "horizon": 10,
+    "n_trees": 228,
+    "calibration": {
+      "a": -0.05028999291449297,
+      "b": 0.8962078123668842
+    },
+    "oof": {
+      "rows": 421195,
+      "base_rate": 0.27,
+      "auc": 0.6836,
+      "logloss_constant": 0.5833,
+      "logloss_calibrated": 0.5406,
+      "lift_top10": 1.666,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.6563,
+        "lift_top10": 1.565
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 132,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.1901,
+          "target_positive_ratio": 0.1901
+        },
+        "val": {
+          "rows": 72940,
+          "trading_days": 252,
+          "date_from": "2020-03-16",
+          "date_to": "2021-03-23",
+          "tickers": 294,
+          "positive_ratio": 0.3658,
+          "target_positive_ratio": 0.3658
+        },
+        "test": {
+          "rows": 73971,
+          "trading_days": 252,
+          "date_from": "2021-04-07",
+          "date_to": "2022-04-29",
+          "tickers": 303,
+          "positive_ratio": 0.1982,
+          "target_positive_ratio": 0.1982
+        },
+        "test_metrics": {
+          "auc": 0.6768,
+          "logloss": 0.4659,
+          "brier": 0.1491
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 619,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.2352,
+          "target_positive_ratio": 0.2352
+        },
+        "val": {
+          "rows": 73901,
+          "trading_days": 252,
+          "date_from": "2021-03-24",
+          "date_to": "2022-04-15",
+          "tickers": 302,
+          "positive_ratio": 0.2052,
+          "target_positive_ratio": 0.2052
+        },
+        "test": {
+          "rows": 78265,
+          "trading_days": 252,
+          "date_from": "2022-05-02",
+          "date_to": "2023-05-09",
+          "tickers": 318,
+          "positive_ratio": 0.2119,
+          "target_positive_ratio": 0.2119
+        },
+        "test_metrics": {
+          "auc": 0.6901,
+          "logloss": 0.4789,
+          "brier": 0.1554
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 261,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.2301,
+          "target_positive_ratio": 0.2301
+        },
+        "val": {
+          "rows": 78108,
+          "trading_days": 252,
+          "date_from": "2022-04-18",
+          "date_to": "2023-04-21",
+          "tickers": 318,
+          "positive_ratio": 0.2108,
+          "target_positive_ratio": 0.2108
+        },
+        "test": {
+          "rows": 80776,
+          "trading_days": 252,
+          "date_from": "2023-05-10",
+          "date_to": "2024-05-21",
+          "tickers": 322,
+          "positive_ratio": 0.2499,
+          "target_positive_ratio": 0.2499
+        },
+        "test_metrics": {
+          "auc": 0.6917,
+          "logloss": 0.5185,
+          "brier": 0.1717
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 227,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.2265,
+          "target_positive_ratio": 0.2265
+        },
+        "val": {
+          "rows": 80728,
+          "trading_days": 252,
+          "date_from": "2023-04-24",
+          "date_to": "2024-05-03",
+          "tickers": 322,
+          "positive_ratio": 0.2464,
+          "target_positive_ratio": 0.2464
+        },
+        "test": {
+          "rows": 82696,
+          "trading_days": 252,
+          "date_from": "2024-05-22",
+          "date_to": "2025-06-05",
+          "tickers": 335,
+          "positive_ratio": 0.28,
+          "target_positive_ratio": 0.28
+        },
+        "test_metrics": {
+          "auc": 0.6626,
+          "logloss": 0.5615,
+          "brier": 0.1893
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 111,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.2285,
+          "target_positive_ratio": 0.2285
+        },
+        "val": {
+          "rows": 82572,
+          "trading_days": 252,
+          "date_from": "2024-05-07",
+          "date_to": "2025-05-21",
+          "tickers": 333,
+          "positive_ratio": 0.2684,
+          "target_positive_ratio": 0.2684
+        },
+        "test": {
+          "rows": 105487,
+          "trading_days": 311,
+          "date_from": "2025-06-09",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.3711,
+          "target_positive_ratio": 0.3711
+        },
+        "test_metrics": {
+          "auc": 0.6115,
+          "logloss": 0.6421,
+          "brier": 0.2259
+        }
+      }
+    ]
+  },
+  "t10_h20": {
+    "target": 10.0,
+    "horizon": 20,
+    "n_trees": 114,
+    "calibration": {
+      "a": -0.03584808065794525,
+      "b": 0.8833528465020261
+    },
+    "oof": {
+      "rows": 415335,
+      "base_rate": 0.3896,
+      "auc": 0.6312,
+      "logloss_constant": 0.6686,
+      "logloss_calibrated": 0.6409,
+      "lift_top10": 1.305,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.6149,
+        "lift_top10": 1.289
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 113,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.3144,
+          "target_positive_ratio": 0.3144
+        },
+        "val": {
+          "rows": 73034,
+          "trading_days": 252,
+          "date_from": "2020-03-30",
+          "date_to": "2021-04-06",
+          "tickers": 294,
+          "positive_ratio": 0.518,
+          "target_positive_ratio": 0.518
+        },
+        "test": {
+          "rows": 74146,
+          "trading_days": 252,
+          "date_from": "2021-05-06",
+          "date_to": "2022-05-31",
+          "tickers": 303,
+          "positive_ratio": 0.2973,
+          "target_positive_ratio": 0.2973
+        },
+        "test_metrics": {
+          "auc": 0.6537,
+          "logloss": 0.5776,
+          "brier": 0.1966
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 238,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.3662,
+          "target_positive_ratio": 0.3662
+        },
+        "val": {
+          "rows": 73971,
+          "trading_days": 252,
+          "date_from": "2021-04-07",
+          "date_to": "2022-04-29",
+          "tickers": 303,
+          "positive_ratio": 0.3104,
+          "target_positive_ratio": 0.3104
+        },
+        "test": {
+          "rows": 78571,
+          "trading_days": 252,
+          "date_from": "2022-06-02",
+          "date_to": "2023-06-08",
+          "tickers": 318,
+          "positive_ratio": 0.3549,
+          "target_positive_ratio": 0.3549
+        },
+        "test_metrics": {
+          "auc": 0.6514,
+          "logloss": 0.6164,
+          "brier": 0.2145
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 113,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.3591,
+          "target_positive_ratio": 0.3591
+        },
+        "val": {
+          "rows": 78265,
+          "trading_days": 252,
+          "date_from": "2022-05-02",
+          "date_to": "2023-05-09",
+          "tickers": 318,
+          "positive_ratio": 0.3452,
+          "target_positive_ratio": 0.3452
+        },
+        "test": {
+          "rows": 80878,
+          "trading_days": 252,
+          "date_from": "2023-06-09",
+          "date_to": "2024-06-19",
+          "tickers": 324,
+          "positive_ratio": 0.3772,
+          "target_positive_ratio": 0.3772
+        },
+        "test_metrics": {
+          "auc": 0.6317,
+          "logloss": 0.6361,
+          "brier": 0.223
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 99,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.3559,
+          "target_positive_ratio": 0.3559
+        },
+        "val": {
+          "rows": 80776,
+          "trading_days": 252,
+          "date_from": "2023-05-10",
+          "date_to": "2024-05-21",
+          "tickers": 322,
+          "positive_ratio": 0.3766,
+          "target_positive_ratio": 0.3766
+        },
+        "test": {
+          "rows": 82951,
+          "trading_days": 252,
+          "date_from": "2024-06-20",
+          "date_to": "2025-07-04",
+          "tickers": 335,
+          "positive_ratio": 0.4134,
+          "target_positive_ratio": 0.4134
+        },
+        "test_metrics": {
+          "auc": 0.5914,
+          "logloss": 0.6672,
+          "brier": 0.2372
+        }
+      },
+      {
+        "fold": 5,
+        "best_iteration": 63,
+        "train": {
+          "rows": 502804,
+          "trading_days": 1764,
+          "date_from": "2017-01-18",
+          "date_to": "2024-04-18",
+          "tickers": 322,
+          "positive_ratio": 0.3575,
+          "target_positive_ratio": 0.3575
+        },
+        "val": {
+          "rows": 82696,
+          "trading_days": 252,
+          "date_from": "2024-05-22",
+          "date_to": "2025-06-05",
+          "tickers": 335,
+          "positive_ratio": 0.3999,
+          "target_positive_ratio": 0.3999
+        },
+        "test": {
+          "rows": 98789,
+          "trading_days": 291,
+          "date_from": "2025-07-07",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.4766,
+          "target_positive_ratio": 0.4766
+        },
+        "test_metrics": {
+          "auc": 0.5423,
+          "logloss": 0.6913,
+          "brier": 0.2492
+        }
+      }
+    ]
+  },
+  "t10_h40": {
+    "target": 10.0,
+    "horizon": 40,
+    "n_trees": 72,
+    "calibration": {
+      "a": -0.05088152541619663,
+      "b": 0.7105824415623881
+    },
+    "oof": {
+      "rows": 403642,
+      "base_rate": 0.4776,
+      "auc": 0.5787,
+      "logloss_constant": 0.6921,
+      "logloss_calibrated": 0.6825,
+      "lift_top10": 1.105,
+      "vol_baseline": {
+        "direction": "high_vol",
+        "auc": 0.5657,
+        "lift_top10": 1.106
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "best_iteration": 34,
+        "train": {
+          "rows": 197510,
+          "trading_days": 756,
+          "date_from": "2017-01-18",
+          "date_to": "2020-02-26",
+          "tickers": 286,
+          "positive_ratio": 0.4239,
+          "target_positive_ratio": 0.4239
+        },
+        "val": {
+          "rows": 73186,
+          "trading_days": 252,
+          "date_from": "2020-04-28",
+          "date_to": "2021-05-04",
+          "tickers": 294,
+          "positive_ratio": 0.6107,
+          "target_positive_ratio": 0.6107
+        },
+        "test": {
+          "rows": 74606,
+          "trading_days": 252,
+          "date_from": "2021-07-02",
+          "date_to": "2022-07-28",
+          "tickers": 305,
+          "positive_ratio": 0.3763,
+          "target_positive_ratio": 0.3763
+        },
+        "test_metrics": {
+          "auc": 0.6305,
+          "logloss": 0.6465,
+          "brier": 0.2272
+        }
+      },
+      {
+        "fold": 2,
+        "best_iteration": 131,
+        "train": {
+          "rows": 270360,
+          "trading_days": 1008,
+          "date_from": "2017-01-18",
+          "date_to": "2021-03-09",
+          "tickers": 295,
+          "positive_ratio": 0.4755,
+          "target_positive_ratio": 0.4755
+        },
+        "val": {
+          "rows": 74146,
+          "trading_days": 252,
+          "date_from": "2021-05-06",
+          "date_to": "2022-05-31",
+          "tickers": 303,
+          "positive_ratio": 0.3798,
+          "target_positive_ratio": 0.3798
+        },
+        "test": {
+          "rows": 79152,
+          "trading_days": 252,
+          "date_from": "2022-07-29",
+          "date_to": "2023-08-03",
+          "tickers": 320,
+          "positive_ratio": 0.4618,
+          "target_positive_ratio": 0.4618
+        },
+        "test_metrics": {
+          "auc": 0.5757,
+          "logloss": 0.6846,
+          "brier": 0.2457
+        }
+      },
+      {
+        "fold": 3,
+        "best_iteration": 88,
+        "train": {
+          "rows": 344191,
+          "trading_days": 1260,
+          "date_from": "2017-01-18",
+          "date_to": "2022-04-01",
+          "tickers": 303,
+          "positive_ratio": 0.4656,
+          "target_positive_ratio": 0.4656
+        },
+        "val": {
+          "rows": 78571,
+          "trading_days": 252,
+          "date_from": "2022-06-02",
+          "date_to": "2023-06-08",
+          "tickers": 318,
+          "positive_ratio": 0.4604,
+          "target_positive_ratio": 0.4604
+        },
+        "test": {
+          "rows": 81139,
+          "trading_days": 252,
+          "date_from": "2023-08-04",
+          "date_to": "2024-08-14",
+          "tickers": 325,
+          "positive_ratio": 0.4613,
+          "target_positive_ratio": 0.4613
+        },
+        "test_metrics": {
+          "auc": 0.5683,
+          "logloss": 0.6828,
+          "brier": 0.245
+        }
+      },
+      {
+        "fold": 4,
+        "best_iteration": 54,
+        "train": {
+          "rows": 422112,
+          "trading_days": 1512,
+          "date_from": "2017-01-18",
+          "date_to": "2023-04-07",
+          "tickers": 318,
+          "positive_ratio": 0.4607,
+          "target_positive_ratio": 0.4607
+        },
+        "val": {
+          "rows": 80878,
+          "trading_days": 252,
+          "date_from": "2023-06-09",
+          "date_to": "2024-06-19",
+          "tickers": 324,
+          "positive_ratio": 0.4766,
+          "target_positive_ratio": 0.4766
+        },
+        "test": {
+          "rows": 168745,
+          "trading_days": 503,
+          "date_from": "2024-08-16",
+          "date_to": "2026-09-14",
+          "tickers": 344,
+          "positive_ratio": 0.5377,
+          "target_positive_ratio": 0.5377
+        },
+        "test_metrics": {
+          "auc": 0.505,
+          "logloss": 0.7012,
+          "brier": 0.2537
+        }
+      }
+    ]
+  }
+}

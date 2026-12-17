@@ -11,6 +11,7 @@ if hasattr(sys.stdout, 'reconfigure'):
     except Exception:
         pass
 
+import json
 import os
 import traceback
 from datetime import timedelta
@@ -248,6 +249,62 @@ def macd_alert_check(ticker):
     try:
         ticker = _validate_ticker(ticker)
         return jsonify({'success': True, 'ticker': ticker, 'macd_alert': _check_macd_alert(_load_indicators(ticker))})
+    except Exception as e:
+        return _error(e)
+
+
+FAST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rankings', 'fast_targets.json')
+_fast_cache = {'mtime': None, 'data': None}
+
+
+def _load_fast_rankings():
+    """scan_fast.py 결과 파일 (파일이 바뀌었을 때만 다시 읽음). 없으면 None"""
+    try:
+        mtime = os.path.getmtime(FAST_FILE)
+    except OSError:
+        return None
+    if _fast_cache['mtime'] != mtime:
+        with open(FAST_FILE, 'r', encoding='utf-8') as f:
+            _fast_cache['data'] = json.load(f)
+        _fast_cache['mtime'] = mtime
+    return _fast_cache['data']
+
+
+@app.route('/api/fast-targets')
+def fast_targets():
+    """
+    목표 수익에 '손절보다 먼저, 가장 빨리' 닿을 것으로 예측된 종목 순위 (scan_fast.py 사전 계산)
+    Query: target=4|8|10, limit (기본 50, 최대 400)
+    """
+    try:
+        data = _load_fast_rankings()
+        if data is None:
+            return jsonify({'success': False, 'error': '아직 순위가 계산되지 않았어요 (scan_fast.py 실행 필요)'}), 503
+        target = request.args.get('target', '').strip()
+        targets = data['targets']
+        if not target:
+            target = next(iter(targets))
+        try:
+            key = f"{float(target):g}"
+        except ValueError:
+            key = None
+        if key not in targets:
+            raise BadRequest(f"목표 수익률은 {', '.join(targets)}% 중 하나여야 합니다")
+        try:
+            limit = max(1, min(int(request.args.get('limit', 50)), 400))
+        except ValueError:
+            raise BadRequest('limit 은 숫자여야 합니다')
+        t = targets[key]
+        rows = [{**r, 'analyzable': r['ticker'] in WATCHLIST} for r in t['rows'][:limit]]
+        quality = {str(q['horizon']): {k: q.get(k) for k in ('auc', 'base_rate', 'lift_top10')}
+                   | {'vol_auc': q['vol_baseline']['auc'], 'vol_lift_top10': q['vol_baseline']['lift_top10']}
+                   for q in data['model_quality'].values() if f"{q['target']:g}" == key}
+        return jsonify({
+            'success': True, 'target_pct': t['target_pct'], 'stop_pct': t['stop_pct'],
+            'targets': [float(k) for k in targets], 'horizons': data['horizons'],
+            'as_of': data['as_of'], 'generated_at': data['generated_at'], 'rule': data['rule'],
+            'n_scanned': data['n_scanned'], 'quality': quality, 'rows': rows,
+        })
     except Exception as e:
         return _error(e)
 

@@ -1,0 +1,340 @@
+{
+  "targets": [
+    4.0,
+    8.0,
+    10.0
+  ],
+  "horizons": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "stop_ratio": 1.0,
+  "rule": "진입=t일 종가, 장중 고가가 목표가에 손절가보다 먼저 닿으면 성공 (같은 날 둘 다면 실패)",
+  "features": [
+    "sig_rsi",
+    "sig_stoch",
+    "sig_bollinger",
+    "sig_macd",
+    "sig_ema20",
+    "sig_ema60",
+    "sig_ema120",
+    "sig_atr",
+    "rsi",
+    "stoch_k",
+    "stoch_d",
+    "macd_hist_pct",
+    "bb_pctb",
+    "bb_width",
+    "dist_ema20",
+    "dist_ema60",
+    "dist_ema120",
+    "atr_pct",
+    "ret_5",
+    "ret_20",
+    "ret_60",
+    "vol_20",
+    "volume_ratio",
+    "rsi_z",
+    "vol_ratio_1y",
+    "bb_width_z",
+    "volume_ratio_z",
+    "dist_52w_high",
+    "dist_52w_low",
+    "kospi_ret_20",
+    "kospi_ret_60",
+    "kospi_vol_20",
+    "kospi_dist_ema60",
+    "rel_ret_20",
+    "rel_ret_60",
+    "beta_60"
+  ],
+  "hyperparameters": {
+    "n_estimators": 2000,
+    "learning_rate": 0.02616663631213172,
+    "max_depth": 4,
+    "min_child_weight": 3.0317176817552314,
+    "subsample": 0.6234992600205115,
+    "colsample_bytree": 0.5545431983838832,
+    "reg_lambda": 1.6763678438816552,
+    "reg_alpha": 0.8267006049261109,
+    "gamma": 0.12416850888486147,
+    "early_stopping_rounds": 234,
+    "es_metric": "logloss",
+    "random_state": 42
+  },
+  "trained_at": "2026-12-17T16:46:38",
+  "snapshot": "v2-wide",
+  "data_range": [
+    "2016-01-01",
+    "2026-11-13"
+  ],
+  "survivorship_biased": true,
+  "models": {
+    "t4_h5": {
+      "target": 4.0,
+      "horizon": 5,
+      "n_trees": 130,
+      "calibration": {
+        "a": 0.019595570477043786,
+        "b": 1.0255389388022307
+      },
+      "oof": {
+        "rows": 424135,
+        "base_rate": 0.3973,
+        "auc": 0.6063,
+        "logloss_constant": 0.6719,
+        "logloss_calibrated": 0.6525,
+        "lift_top10": 1.222,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5899,
+          "lift_top10": 1.167
+        }
+      }
+    },
+    "t4_h10": {
+      "target": 4.0,
+      "horizon": 10,
+      "n_trees": 58,
+      "calibration": {
+        "a": -0.010363757153238236,
+        "b": 0.9956153849599354
+      },
+      "oof": {
+        "rows": 421195,
+        "base_rate": 0.4645,
+        "auc": 0.5512,
+        "logloss_constant": 0.6906,
+        "logloss_calibrated": 0.6853,
+        "lift_top10": 1.068,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5427,
+          "lift_top10": 1.033
+        }
+      }
+    },
+    "t4_h20": {
+      "target": 4.0,
+      "horizon": 20,
+      "n_trees": 33,
+      "calibration": {
+        "a": -0.026451545544095696,
+        "b": 0.8775080777811283
+      },
+      "oof": {
+        "rows": 415335,
+        "base_rate": 0.4933,
+        "auc": 0.5301,
+        "logloss_constant": 0.6931,
+        "logloss_calibrated": 0.6916,
+        "lift_top10": 1.025,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5133,
+          "lift_top10": 0.98
+        }
+      }
+    },
+    "t4_h40": {
+      "target": 4.0,
+      "horizon": 40,
+      "n_trees": 10,
+      "calibration": {
+        "a": -0.01255496226741518,
+        "b": 0.3050171444558982
+      },
+      "oof": {
+        "rows": 403642,
+        "base_rate": 0.4994,
+        "auc": 0.5152,
+        "logloss_constant": 0.6931,
+        "logloss_calibrated": 0.6929,
+        "lift_top10": 0.975,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5034,
+          "lift_top10": 0.966
+        }
+      }
+    },
+    "t8_h5": {
+      "target": 8.0,
+      "horizon": 5,
+      "n_trees": 225,
+      "calibration": {
+        "a": 0.018974586132298805,
+        "b": 0.9703437792828283
+      },
+      "oof": {
+        "rows": 424135,
+        "base_rate": 0.2183,
+        "auc": 0.7073,
+        "logloss_constant": 0.5247,
+        "logloss_calibrated": 0.4774,
+        "lift_top10": 1.851,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.676,
+          "lift_top10": 1.714
+        }
+      }
+    },
+    "t8_h10": {
+      "target": 8.0,
+      "horizon": 10,
+      "n_trees": 197,
+      "calibration": {
+        "a": -0.04076800865512919,
+        "b": 0.8918378372082902
+      },
+      "oof": {
+        "rows": 421195,
+        "base_rate": 0.335,
+        "auc": 0.654,
+        "logloss_constant": 0.6376,
+        "logloss_calibrated": 0.6029,
+        "lift_top10": 1.448,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.6328,
+          "lift_top10": 1.386
+        }
+      }
+    },
+    "t8_h20": {
+      "target": 8.0,
+      "horizon": 20,
+      "n_trees": 100,
+      "calibration": {
+        "a": -0.03436061002936817,
+        "b": 0.8423421029065282
+      },
+      "oof": {
+        "rows": 415335,
+        "base_rate": 0.4379,
+        "auc": 0.5942,
+        "logloss_constant": 0.6854,
+        "logloss_calibrated": 0.6689,
+        "lift_top10": 1.18,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5865,
+          "lift_top10": 1.171
+        }
+      }
+    },
+    "t8_h40": {
+      "target": 8.0,
+      "horizon": 40,
+      "n_trees": 38,
+      "calibration": {
+        "a": -0.02997495507002053,
+        "b": 0.7092093440584976
+      },
+      "oof": {
+        "rows": 403642,
+        "base_rate": 0.4969,
+        "auc": 0.5521,
+        "logloss_constant": 0.6931,
+        "logloss_calibrated": 0.689,
+        "lift_top10": 1.056,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5422,
+          "lift_top10": 1.051
+        }
+      }
+    },
+    "t10_h5": {
+      "target": 10.0,
+      "horizon": 5,
+      "n_trees": 278,
+      "calibration": {
+        "a": -0.03575961708710952,
+        "b": 0.925667328802095
+      },
+      "oof": {
+        "rows": 424135,
+        "base_rate": 0.16,
+        "auc": 0.7327,
+        "logloss_constant": 0.4397,
+        "logloss_calibrated": 0.3923,
+        "lift_top10": 2.148,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.6965,
+          "lift_top10": 1.94
+        }
+      }
+    },
+    "t10_h10": {
+      "target": 10.0,
+      "horizon": 10,
+      "n_trees": 228,
+      "calibration": {
+        "a": -0.05028999291449297,
+        "b": 0.8962078123668842
+      },
+      "oof": {
+        "rows": 421195,
+        "base_rate": 0.27,
+        "auc": 0.6836,
+        "logloss_constant": 0.5833,
+        "logloss_calibrated": 0.5406,
+        "lift_top10": 1.666,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.6563,
+          "lift_top10": 1.565
+        }
+      }
+    },
+    "t10_h20": {
+      "target": 10.0,
+      "horizon": 20,
+      "n_trees": 114,
+      "calibration": {
+        "a": -0.03584808065794525,
+        "b": 0.8833528465020261
+      },
+      "oof": {
+        "rows": 415335,
+        "base_rate": 0.3896,
+        "auc": 0.6312,
+        "logloss_constant": 0.6686,
+        "logloss_calibrated": 0.6409,
+        "lift_top10": 1.305,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.6149,
+          "lift_top10": 1.289
+        }
+      }
+    },
+    "t10_h40": {
+      "target": 10.0,
+      "horizon": 40,
+      "n_trees": 72,
+      "calibration": {
+        "a": -0.05088152541619663,
+        "b": 0.7105824415623881
+      },
+      "oof": {
+        "rows": 403642,
+        "base_rate": 0.4776,
+        "auc": 0.5787,
+        "logloss_constant": 0.6921,
+        "logloss_calibrated": 0.6825,
+        "lift_top10": 1.105,
+        "vol_baseline": {
+          "direction": "high_vol",
+          "auc": 0.5657,
+          "lift_top10": 1.106
+        }
+      }
+    }
+  }
+}

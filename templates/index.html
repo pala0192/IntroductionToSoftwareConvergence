@@ -209,6 +209,35 @@ button{cursor:pointer}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* ── 빠른 도달 종목 ── */
+#fast{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap;color:var(--ink-2)}
+#fast svg{width:16px;height:16px;color:var(--watch)}
+#fast[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.fast-card{animation:in .35s ease-out}
+.fast-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px 22px 0}
+.fast-head h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fast-head .seg{margin-left:auto}
+.fast-sub{padding:6px 22px 0;font-size:14px;color:var(--ink-2)}
+.fast-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 22px 4px}
+.fast-q .stat .v{font-size:16px}
+.tbl-wrap{overflow-x:auto;padding:8px 10px 6px}
+.fast-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.fast-tbl th{font-size:12px;font-weight:600;color:var(--ink-3);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.fast-tbl td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.fast-tbl tr:last-child td{border-bottom:none}
+.fast-tbl .l{text-align:left}
+.fast-tbl .rk{color:var(--ink-3);font-weight:700;width:36px}
+.fast-tbl .nm b{font-weight:700}
+.fast-tbl .nm small{color:var(--ink-3);margin-left:6px;font-size:12px}
+.fast-tbl .ed b{font-size:16px;font-weight:800}
+.fast-tbl .ed small{display:block;font-size:12px;color:var(--ink-3)}
+.pbar{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:52px}
+.pbar i{display:block;height:4px;width:52px;border-radius:2px;background:var(--sunk);position:relative;overflow:hidden}
+.pbar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--accent);border-radius:2px}
+.go{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.go:hover{border-color:var(--accent);color:var(--accent)}
+.fast-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 22px 20px;font-size:12px;color:var(--ink-3)}
+
 @media (max-width:1180px){
   .grid{display:flex;flex-direction:column;align-items:stretch}
   .col{display:contents}
@@ -242,6 +271,15 @@ button{cursor:pointer}
   .state ul{grid-template-columns:1fr}
   .tabs{overflow-x:auto}
   .stat3{padding:0 16px 18px}
+  #fast{order:4}
+  #fast span{display:none}
+  .fast-head{padding:16px 16px 0}
+  .fast-head .seg{margin-left:0}
+  .fast-sub{padding:6px 16px 0}
+  .fast-q{grid-template-columns:1fr 1fr;padding:12px 16px 4px}
+  .fast-tbl .hide-m{display:none}
+  .fast-tbl th,.fast-tbl td{padding:10px 8px}
+  .fast-foot{padding:6px 16px 16px}
 }
 @media (max-width:360px){
   .stat3{grid-template-columns:1fr 1fr}
@@ -262,6 +300,7 @@ button{cursor:pointer}
 
     <div class="bar-period" role="radiogroup" aria-label="보유 기간"><div class="seg" id="periods"></div></div>
     <button id="run" type="button">분석하기</button>
+    <button id="fast" type="button" aria-pressed="false" aria-label="빠른 도달 종목" title="목표 수익에 가장 빨리 닿을 종목 찾기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>빠른 도달 종목</span></button>
     <button id="theme" type="button">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -777,6 +816,78 @@ function startMacd(ticker){
     fetch(`/api/macd-alert/${encodeURIComponent(ticker)}`).then(r => r.json())
       .then(d => { if(d.success && S.data?.ticker === ticker) updateSignal(d.macd_alert); }).catch(() => {});
   }, 5 * 60 * 1000);
+}
+
+/* ════════════ 빠른 도달 종목 ════════════ */
+const FAST = {target: null, limit: 50, data: null, busy: false};
+const setFastPressed = on => $('fast').setAttribute('aria-pressed', String(on));
+$('fast').onclick = () => openFast();
+/* 다른 화면으로 바뀌면 버튼 상태 해제 (분석 실행·빈 화면 등) */
+new MutationObserver(() => setFastPressed(!!$('app').querySelector('.fast-card'))).observe($('app'), {childList: true});
+
+async function openFast(target){
+  if(FAST.busy) return;
+  if(target != null && target !== FAST.target){ FAST.target = target; FAST.limit = 50; }
+  FAST.busy = true;
+  if(!$('app').querySelector('.fast-card'))
+    $('app').innerHTML = `<section class="card state fast-card"><h1>빠른 도달 종목을 불러오는 중이에요</h1></section>`;
+  try{
+    const q = new URLSearchParams({limit: FAST.limit}); if(FAST.target != null) q.set('target', FAST.target);
+    const r = await fetch(`/api/fast-targets?${q}`);
+    const d = await r.json().catch(() => ({success: false, error: `서버 응답 오류 (${r.status})`}));
+    if(!d.success) throw new Error(d.error || '알 수 없는 오류');
+    FAST.data = d; FAST.target = d.target_pct;
+    renderFast(d);
+  } catch(e){
+    $('app').innerHTML = `<section class="card state fast-card"><h1 class="err">순위를 불러오지 못했어요</h1>
+      <p>${esc(e.message)}</p><button class="retry" type="button">다시 시도</button></section>`;
+    $('app').querySelector('.retry').onclick = () => openFast();
+  } finally { FAST.busy = false; }
+}
+
+function renderFast(d){
+  const H = d.horizons, maxH = H[H.length - 1];
+  const segs = d.targets.map(t => `<input type="radio" name="ftarget" id="ft-${t}" value="${t}"${t === d.target_pct ? ' checked' : ''}>
+    <label for="ft-${t}">+${t}%</label>`).join('');
+  const qual = H.map(h => {
+    const q = d.quality[String(h)] || {};
+    return `<div class="stat" title="과거 검증(walk-forward)에서 날마다 모델 상위 10% 종목을 골랐을 때 실제 성공률이 평균의 몇 배였는지. 괄호는 변동성 순으로만 골랐을 때.">
+      <div class="k">${h}거래일 안 · 평균 ${num(q.base_rate) ? Math.round(q.base_rate * 100) : '-'}%</div>
+      <div class="v">상위10% ${num(q.lift_top10) ? q.lift_top10.toFixed(2) : '-'}배</div>
+      <div class="s">변동성만 ${num(q.vol_lift_top10) ? q.vol_lift_top10.toFixed(2) : '-'}배 · AUC ${num(q.auc) ? q.auc.toFixed(3) : '-'}</div></div>`;
+  }).join('');
+  const rows = d.rows.map(r => {
+    const code = r.ticker.replace(/\.(KS|KQ)$/, '');
+    const hit = r.first_50_horizon ? `${r.first_50_horizon}일 안에 50%↑` : `${maxH}일 안 50% 미만`;
+    return `<tr>
+      <td class="l rk">${r.rank}</td>
+      <td class="l nm"><b>${esc(r.name)}</b><small>${esc(code)} · ${esc(r.market)}</small></td>
+      <td class="hide-m">${won(r.price)}</td>
+      <td class="hide-m"><span class="rise">${won(r.target_price)}</span><br><span class="fall small">${won(r.stop_price)}</span></td>
+      <td class="ed"><b>${r.expected_days.toFixed(1)}일</b><small>${hit}</small></td>
+      ${r.probs.map((p, i) => `<td class="${i === 0 || i === 2 ? '' : 'hide-m'}"><span class="pbar">${p.toFixed(0)}%<i style="--w:${Math.min(100, p)}%"></i></span></td>`).join('')}
+      <td>${r.analyzable ? `<button class="go" type="button" data-t="${esc(r.ticker)}">상세</button>` : ''}</td>
+    </tr>`;
+  }).join('');
+  $('app').innerHTML = `<section class="card fast-card" aria-label="빠른 도달 종목">
+    <div class="fast-head"><h1>목표에 가장 빨리 닿을 종목</h1>
+      <div class="seg" role="radiogroup" aria-label="목표 수익률">${segs}</div></div>
+    <p class="fast-sub">${d.as_of} 종가에 샀다면, 장중 고가가 <b class="rise">+${d.target_pct}%</b>에 <b class="fall">−${d.stop_pct}% 손절</b>보다 먼저 닿을 확률이에요.
+      ${d.n_scanned}종목 중 <b>기대 도달일</b>이 짧은 순서예요 (손절·미도달은 ${maxH}일로 계산).</p>
+    <div class="fast-q">${qual}</div>
+    <div class="tbl-wrap"><table class="fast-tbl">
+      <thead><tr><th class="l">#</th><th class="l">종목</th><th class="hide-m">현재가</th><th class="hide-m">목표가 / 손절가</th>
+        <th title="E[min(도달일, ${maxH})] — 짧을수록 빨리, 확실하게 닿을 것으로 예측">기대 도달일</th>
+        ${H.map((h, i) => `<th class="${i === 0 || i === 2 ? '' : 'hide-m'}">${h}일 안</th>`).join('')}<th></th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <div class="fast-foot"><span>기준일 ${esc(d.as_of)} · 계산 ${esc(d.generated_at.replace('T', ' '))} · 모델 예측이며 수익을 보장하지 않아요. 같은 날 목표와 손절에 모두 닿으면 손절로 봐요.</span>
+      ${d.rows.length < d.n_scanned ? `<button class="go" type="button" id="fast-more">더 보기</button>` : ''}</div>
+  </section>`;
+  $('app').querySelectorAll('input[name=ftarget]').forEach(i => i.onchange = () => openFast(+i.value));
+  $('fast-more')?.addEventListener('click', () => { FAST.limit += 50; openFast(); });
+  $('app').querySelectorAll('.go[data-t]').forEach(b => b.onclick = () => {
+    pickStock(S.stocks.find(s => s.ticker === b.dataset.t)); runAnalysis();
+  });
 }
 
 renderEmpty();

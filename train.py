@@ -261,8 +261,16 @@ def tuning_info(period: str, params: dict):
                                      'baseline_value', 'n_trials', 'n_pruned', 'finished_at')}
 
 
-def run_walk_forward(data: pd.DataFrame, features: list, params: dict, purge: int, verbose: bool = True) -> tuple:
-    """→ (fold 리포트 리스트, OOF DataFrame, train 양성비율 가중평균)"""
+OOF_COLS = ['date', 'ticker', 'label', 'target_label', 'fwd_ret', 'hv0']
+
+
+def run_walk_forward(data: pd.DataFrame, features: list, params: dict, purge: int, verbose: bool = True,
+                     oof_cols: list = None) -> tuple:
+    """→ (fold 리포트 리스트, OOF DataFrame, train 양성비율 가중평균)
+    oof_cols: OOF 에 남길 컬럼 (기본 OOF_COLS). segment_summary 용 'target_label' 이 없으면 label 로 대체."""
+    oof_cols = oof_cols or OOF_COLS
+    if 'target_label' not in data:
+        data['target_label'] = data['label']
     dates = np.sort(data['date'].unique())
     data['_di'] = np.searchsorted(dates, data['date'].to_numpy())
     folds = walk_forward_folds(len(dates), purge)
@@ -273,7 +281,7 @@ def run_walk_forward(data: pd.DataFrame, features: list, params: dict, purge: in
         model = fold_model(params)
         model.fit(tr[features], tr['label'], eval_set=[(va[features], va['label'])], verbose=False)
         p = model.predict_proba(te[features])[:, 1]
-        oof_parts.append(te[['date', 'ticker', 'label', 'target_label', 'fwd_ret', 'hv0']].assign(fold=f['fold'], prob=p))
+        oof_parts.append(te[oof_cols].assign(fold=f['fold'], prob=p))
         pos_w.append((len(tr), float(tr['label'].mean())))
         rep = {'fold': f['fold'], 'best_iteration': int(model.best_iteration),
                **{s: segment_summary(seg[s]) for s in ('train', 'val', 'test')},

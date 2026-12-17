@@ -47,6 +47,23 @@ python server.py                                                  # http://local
 | `POST /api/analyze` | `{ticker, period_label}` → 실현가능성, 추천 점수·등급·이유, 차트 |
 | `GET /api/macd-alert/<ticker>` | MACD 크로스 알림 (UI에서 5분 폴링) |
 | `GET /api/model-info` | 모델 메타데이터 |
+| `GET /api/fast-targets?target=4\|8\|10&limit=50` | 목표에 가장 빨리 닿을 종목 순위 (`scan_fast.py` 결과 파일) |
+
+## 빠른 목표 도달 종목
+
+KOSPI200 + KOSDAQ150(약 350종목) 중 목표 수익(+4/+8/+10%)에 **손절보다 먼저, 가장 빨리** 닿을 종목을 찾습니다.
+
+- 성공 기준: t일 종가에 매수 → 이후 장중 고가가 목표가에 닿음. 장중 저가가 손절가(목표와 같은 폭, `FAST_STOP_RATIO`)에 먼저 닿으면 실패, 같은 날 둘 다 닿으면 실패로 처리
+- 모델: 목표 3개 × 관찰 구간(5/10/20/40거래일) 4개 = XGBoost 12개, 피처는 기존 36개, walk-forward 검증 + Platt 보정
+- 순위: 기대 도달일 `E[min(T, 40)]` (손절·미도달 = 40일) = `40 − (5·P5 + 5·P10 + 10·P20 + 20·P40)` 오름차순
+- 화면의 "상위10% n배" = 과거 검증에서 날마다 모델 상위 10% 종목의 실제 성공률 ÷ 평균 성공률 (괄호: 변동성 순위만 쓴 기준선)
+
+```
+python train_fast.py --snapshot v2-wide   # 학습 → models/fast/
+python scan_fast.py                        # 장 마감(16:00) 후 하루 한 번 → rankings/fast_targets.json
+```
+서버는 `rankings/fast_targets.json`만 읽습니다. Vercel에 반영하려면 스캔 후 커밋·재배포하세요.
+설정은 `config.py`의 `FAST_TARGETS`, `FAST_HORIZONS`, `FAST_STOP_RATIO` (바꾸면 재학습 필요).
 
 ## 모델 학습
 
