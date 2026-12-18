@@ -9,18 +9,19 @@ import os
 import re
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 import requests
+from pydantic import BaseModel
 
 from google import genai
 from google.genai import types
 
 
-DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash'   # 3.8-flash 는 504/503 지속 (2026-11-14 확인)
+DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash'   # 3.5-flash 는 504 지속 (2026-12-18 확인), 3.8-flash 도 504/503 (2026-11-14)
+DEFAULT_FALLBACK_MODELS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3-flash-preview']
 CACHE_TTL_OK_SEC = 3600       # 분석 성공 결과: 1시간 재사용 (Gemini 비용/지연 절감)
 CACHE_TTL_FAIL_SEC = 300      # 분석 실패 결과: 5분 후 재시도
 USER_AGENT = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
@@ -60,30 +61,41 @@ def _parse_rss_dt(entry):
         return None
 
 
+class _ArticleScore(BaseModel):
+    """Gemini 응답 스키마 (기사 1건)"""
+    index: int
+    score: float
+    reason: str
+    key_topics: list[str]
+
+
 class NewsAnalyzer:
-    ARTICLES_TO_ANALYZE = 3       # Gemini로 개별 분석할 기사 수 (병렬 호출)
+    ARTICLES_TO_ANALYZE = 3       # Gemini로 분석할 기사 수 (한 번의 호출로 묶어서 분석)
     MIN_NEWS = 5                  # 이보다 적으면 다음 소스로 보충
     MAX_NEWS = 10                 # 반환 기사 수 상한 (최신순)
     MAX_NEWS_AGE_DAYS = 30        # 이보다 오래된 기사는 현재 판단에서 제외
-    GEMINI_TIMEOUT_MS = 30_000   # 호출당 최대 대기 시간 — 초과 시 해당 기사는 실패 처리
-    GEMINI_ATTEMPTS = 2           # 503 등 일시 오류 시 재시도 포함 총 시도 횟수
+    GEMINI_TIMEOUT_MS = 15_000    # 모델 1회 호출 최대 대기 — 초과하면 다음 예비 모델로
+    GEMINI_TOTAL_BUDGET_SEC = 25  # 예비 모델까지 포함한 전체 대기 상한 (넘으면 뉴스 보정 없이 진행)
 
     def __init__(self, api_key: str = None):
         self.api_key = api_key or os.environ.get('GEMINI_API_KEY', '')
         self.model = os.environ.get('GEMINI_MODEL', DEFAULT_GEMINI_MODEL)
+        # 주 모델이 과부하(503/504)·한도 초과(429)면 순서대로 시도. 무료 등급 한도는 모델별로 따로 잡힘
+        fallbacks = os.environ.get('GEMINI_FALLBACK_MODELS', ','.join(DEFAULT_FALLBACK_MODELS))
+        self.models = list(dict.fromkeys([self.model] + [m.strip() for m in fallbacks.split(',') if m.strip()]))
 
         self.client = None
         if self.api_key:
             try:
-                # 타임아웃·재시도 상한이 없으면 Gemini 과부하(503) 시 요청이 수 분간 멈춤
+                # 재시도는 같은 모델이 아니라 예비 모델로 넘어가는 방식으로 처리 (SDK 재시도 끔)
                 self.client = genai.Client(
                     api_key=self.api_key,
                     http_options=types.HttpOptions(
                         timeout=self.GEMINI_TIMEOUT_MS,
-                        retry_options=types.HttpRetryOptions(attempts=self.GEMINI_ATTEMPTS),
+                        retry_options=types.HttpRetryOptions(attempts=1),
                     ),
                 )
-                print(f"[NewsAnalyzer] Gemini API 연결 성공 (모델: {self.model})")
+                print(f"[NewsAnalyzer] Gemini API 연결 성공 (모델: {' → '.join(self.models)})")
             except Exception as e:
                 print(f"[NewsAnalyzer] Gemini API 연결 실패: {e}")
         else:
@@ -172,99 +184,80 @@ class NewsAnalyzer:
                                'bing_news')
 
     def analyze_sentiment(self, news_items: list, ticker: str, company_name: str) -> dict:
-        """Gemini로 뉴스 감성 점수 개별 산출 및 평균 계산"""
+        """
+        최신 N건을 한 번의 Gemini 호출로 묶어 기사별 점수를 받고 평균.
+        (기사마다 따로 호출하면 무료 등급 분당 한도를 N배 빨리 소모함)
+        주 모델이 실패하면 예비 모델 순서대로 시도, 전체 대기 상한을 넘으면 포기.
+        """
         if not self.client or not news_items:
             return {'score': 0.0, 'reason': 'Gemini 미연결 또는 뉴스 없음', 'key_topics': [],
                     'analyzed': False, 'article_reasons': []}
 
-        total_score = 0.0
-        analyzed_count = 0
-        all_key_topics = []
-        article_reasons = []
-
-        # 기사 1건이 판정을 좌우하지 않도록 상위 N건을 병렬로 개별 분석 후 평균
-        target_news = news_items[:self.ARTICLES_TO_ANALYZE]
-        print(f"[NewsAnalyzer] {ticker} - {len(target_news)}건의 뉴스 개별 분석 시작...")
-
-        with ThreadPoolExecutor(max_workers=len(target_news)) as pool:
-            results = list(pool.map(lambda it: self._analyze_article(it, ticker, company_name), target_news))
-
-        for item, result in zip(target_news, results):
-            if result is None:
-                continue
-            score = result['score']
-            total_score += score
-            analyzed_count += 1
-            all_key_topics.extend(result.get('key_topics', []))
-            article_reasons.append({
-                'title': item['title'],
-                'score': round(score, 2),
-                'reason': str(result.get('reason', '')).strip(),
-            })
-
-        if analyzed_count == 0:
-            return {'score': 0.0, 'reason': '모든 개별 기사 분석 실패', 'key_topics': [],
+        target = news_items[:self.ARTICLES_TO_ANALYZE]
+        print(f"[NewsAnalyzer] {ticker} - {len(target)}건 묶음 분석 시작...")
+        rows, model = self._call_batch(target, ticker, company_name)
+        if not rows:
+            return {'score': 0.0, 'reason': '뉴스 AI 분석 실패 (모든 모델 응답 없음)', 'key_topics': [],
                     'analyzed': False, 'article_reasons': []}
 
-        avg_score = total_score / analyzed_count
-        avg_score = max(-1.0, min(1.0, avg_score))
+        scores, topics, article_reasons = [], [], []
+        for r in rows:
+            i = r.get('index')
+            if not isinstance(i, int) or not 1 <= i <= len(target):
+                continue
+            score = max(-1.0, min(1.0, float(r.get('score', 0.0))))
+            scores.append(score)
+            topics.extend(r.get('key_topics') or [])
+            article_reasons.append({'title': target[i - 1]['title'], 'score': round(score, 2),
+                                    'reason': str(r.get('reason', '')).strip()})
+        if not scores:
+            return {'score': 0.0, 'reason': '뉴스 AI 응답 형식 오류', 'key_topics': [],
+                    'analyzed': False, 'article_reasons': []}
 
+        avg_score = max(-1.0, min(1.0, sum(scores) / len(scores)))
         final_sentiment = "긍정" if avg_score >= 0.2 else "부정" if avg_score <= -0.2 else "중립"
-        unique_topics = list(set(all_key_topics))[:5]
-
-        final_result = {
+        print(f"[NewsAnalyzer] {ticker} 최종 평균 감성 점수: {avg_score:.2f} ({len(scores)}/{len(target)}건, {model})")
+        return {
             'score': avg_score,
-            'reason': f"{analyzed_count}건의 개별 뉴스 분석 후 평균 반영",
-            'key_topics': unique_topics,
+            'reason': f"{len(scores)}건의 뉴스 분석 후 평균 반영",
+            'key_topics': list(dict.fromkeys(topics))[:5],
             'sentiment': final_sentiment,
             'analyzed': True,
             'article_reasons': article_reasons,
+            'model': model,
         }
 
-        print(f"[NewsAnalyzer] {ticker} 최종 평균 감성 점수: {avg_score:.2f}")
-        return final_result
-
-    def _analyze_article(self, item: dict, ticker: str, company_name: str):
-        """기사 1건 Gemini 분석 → {'score', 'reason', 'key_topics'} 또는 실패 시 None"""
+    def _call_batch(self, target: list, ticker: str, company_name: str):
+        """기사 묶음 → ([{'index','score','reason','key_topics'}], 사용 모델) 또는 ([], None)"""
+        articles = "\n\n".join(f"[{i}] 제목: {it['title']}\n내용: {it.get('summary', '')}"
+                               for i, it in enumerate(target, 1))
         prompt = f"""당신은 주식 투자 전문 애널리스트입니다.
-아래는 '{company_name}({ticker})' 종목에 관한 단일 뉴스 기사입니다.
-이 뉴스가 단기 주가에 미치는 영향을 분석해주세요.
+아래는 '{company_name}({ticker})' 종목에 관한 뉴스 기사 {len(target)}건입니다.
+각 기사가 이 종목의 단기 주가에 미치는 영향을 기사별로 따로 평가하세요.
 
-제목: {item['title']}
-내용: {item.get('summary', '')}
+{articles}
 
-반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트 없이 JSON만:
-{{
-  "score": 0.0,
-  "reason": "판단 근거 한 줄 요약",
-  "key_topics": ["키워드1", "키워드2"],
-  "sentiment": "긍정/부정/중립"
-}}
-
-score 기준: -1.0(매우 부정) ~ 0.0(중립) ~ +1.0(매우 긍정)"""
-
-        try:
-            response = self.client.models.generate_content(model=self.model, contents=prompt)
-            text = response.text.strip()
-            if '```json' in text:
-                text = text.split('```json')[1].split('```')[0].strip()
-            elif '```' in text:
-                text = text.split('```')[1].split('```')[0].strip()
-            match = re.search(r'\{.*\}', text, re.DOTALL)
-            if match:
-                text = match.group()
-
-            result = json.loads(text)
-            score = max(-1.0, min(1.0, float(result.get('score', 0.0))))
-            print(f"  -> 개별 분석 완료: score={score:.2f} | {item['title'][:20]}...")
-            return {
-                'score': score,
-                'reason': result.get('reason', ''),
-                'key_topics': result.get('key_topics', []),
-            }
-        except Exception as e:
-            print(f"  -> 개별 분석 실패: {str(e)[:120]}")
-            return None
+기사마다 index(기사 번호), score(-1.0 매우 부정 ~ 0.0 중립 ~ +1.0 매우 긍정),
+reason(판단 근거 한 줄), key_topics(핵심 키워드 1~3개)를 담은 JSON 배열로만 답하세요."""
+        config = types.GenerateContentConfig(response_mime_type='application/json',
+                                             response_schema=list[_ArticleScore])
+        start = time.time()
+        for model in self.models:
+            if time.time() - start > self.GEMINI_TOTAL_BUDGET_SEC - self.GEMINI_TIMEOUT_MS / 1000:
+                print(f"  -> 대기 상한 초과, {model} 이후 시도 생략")
+                break
+            try:
+                resp = self.client.models.generate_content(model=model, contents=prompt, config=config)
+                rows = resp.parsed
+                if rows is None:                      # 스키마 파싱 실패 시 원문 JSON 시도
+                    rows = json.loads(resp.text)
+                rows = [r.model_dump() if hasattr(r, 'model_dump') else dict(r) for r in rows]
+                print(f"  -> {model} 분석 완료 ({time.time() - start:.1f}s): "
+                      + ", ".join(f"{r.get('score', 0):+.2f}" for r in rows))
+                return rows, model
+            except Exception as e:
+                print(f"  -> {model} 실패 ({time.time() - start:.1f}s): {str(e)[:100]}")
+        return [], None
 
     def get_news_score(self, ticker: str, company_name: str) -> dict:
         """전체 뉴스 분석 파이프라인 (종목별 캐시: 성공 1시간 / 실패 5분)"""
@@ -286,6 +279,7 @@ score 기준: -1.0(매우 부정) ~ 0.0(중립) ~ +1.0(매우 긍정)"""
             'sentiment': sentiment.get('sentiment', '중립'),
             'analyzed': sentiment.get('analyzed', False),
             'article_reasons': sentiment.get('article_reasons', []),
+            'model': sentiment.get('model'),
             'news_count': len(news_items),
             'recent_headlines': [item['title'] for item in news_items[:4]]
         }

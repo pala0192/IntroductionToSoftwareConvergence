@@ -224,6 +224,8 @@ def analyze():
                 'sentiment': news_result.get('sentiment', '중립'),
                 'headlines': news_result.get('recent_headlines', []),
                 'count': news_result.get('news_count', 0),
+                'analyzed': news_result.get('analyzed', False),
+                'model': news_result.get('model'),
             },
             'volatility': {
                 'hist_vol_pct': hist_result.get('historical_vol'),
